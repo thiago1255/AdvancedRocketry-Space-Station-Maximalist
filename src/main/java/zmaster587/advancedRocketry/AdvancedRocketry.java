@@ -1027,6 +1027,7 @@ public class AdvancedRocketry {
 		CapabilitySpaceArmor.register();
 		//Need to raise the Max Entity Radius to allow player interaction with rockets
 		World.MAX_ENTITY_RADIUS = 20;
+		if(!ARConfiguration.getCurrentConfig().allowFE) TileMultiBlock.getMapping('P').removeIf(b -> b.getBlock() == LibVulpesBlocks.blockForgeInputPlug);
 
 		//Register multiblock items with the projector
 		//Basic processing machines

@@ -1,5 +1,13 @@
 package zmaster587.advancedRocketry.tile.atmosphere;
 
+import ic2.api.energy.tile.IEnergyEmitter;
+import ic2.api.energy.tile.IEnergySink;
+import net.minecraftforge.fml.common.Loader;
+import net.minecraftforge.fml.common.Optional;
+import net.minecraftforge.common.capabilities.Capability;
+import zmaster587.advancedRocketry.util.EnergyGate;
+import zmaster587.advancedRocketry.util.IC2Hook;
+
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.inventory.EntityEquipmentSlot;
 import net.minecraft.inventory.IInventory;
@@ -25,7 +33,8 @@ import javax.annotation.Nullable;
 import java.util.ArrayList;
 import java.util.List;
 
-public class TileGasChargePad extends TileInventoriedRFConsumerTank implements IModularInventory {
+@Optional.Interface(iface="ic2.api.energy.tile.IEnergySink", modid="ic2")
+public class TileGasChargePad extends TileInventoriedRFConsumerTank implements IModularInventory, IEnergySink {
 	public TileGasChargePad() {
 		super(0, 2, 16000);
 	}
@@ -160,5 +169,65 @@ public class TileGasChargePad extends TileInventoriedRFConsumerTank implements I
 	@Override
 	public boolean isEmpty() {
 		return inventory.isEmpty();
+	}
+
+
+	@Override
+	public boolean hasCapability(Capability<?> c, EnumFacing f) {
+		if(EnergyGate.blocks(this, c))
+			return false;
+		return super.hasCapability(c, f);
+	}
+
+	@Override
+	public <T> T getCapability(Capability<T> c, EnumFacing f) {
+		if(EnergyGate.blocks(this, c))
+			return null;
+		return super.getCapability(c, f);
+	}
+
+	@Override
+	public void onLoad() {
+		super.onLoad();
+		if(!Loader.isModLoaded("ic2")) return;
+		IC2Hook.load(this);
+	}
+
+	@Override
+	public void invalidate() {
+		super.invalidate();
+		if(!Loader.isModLoaded("ic2")) return;
+		IC2Hook.unload(this);
+	}
+
+	@Override
+	public void onChunkUnload() {
+		super.onChunkUnload();
+		if(!Loader.isModLoaded("ic2")) return;
+		IC2Hook.unload(this);
+	}
+
+	@Optional.Method(modid="ic2")
+	@Override
+	public boolean acceptsEnergyFrom(IEnergyEmitter e, EnumFacing s) {
+		return true;
+	}
+
+	@Optional.Method(modid="ic2")
+	@Override
+	public double getDemandedEnergy() {
+		return EnergyGate.demand(this);
+	}
+
+	@Optional.Method(modid="ic2")
+	@Override
+	public int getSinkTier() {
+		return 2;
+	}
+
+	@Optional.Method(modid="ic2")
+	@Override
+	public double injectEnergy(EnumFacing f, double a, double v) {
+		return EnergyGate.inject(this, a);
 	}
 }

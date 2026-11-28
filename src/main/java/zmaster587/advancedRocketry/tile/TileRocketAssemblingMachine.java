@@ -1,5 +1,13 @@
 package zmaster587.advancedRocketry.tile;
 
+import ic2.api.energy.tile.IEnergyEmitter;
+import ic2.api.energy.tile.IEnergySink;
+import net.minecraftforge.fml.common.Loader;
+import net.minecraftforge.fml.common.Optional;
+import net.minecraftforge.common.capabilities.Capability;
+import zmaster587.advancedRocketry.util.EnergyGate;
+import zmaster587.advancedRocketry.util.IC2Hook;
+
 import io.netty.buffer.ByteBuf;
 import net.minecraft.block.Block;
 import net.minecraft.block.state.IBlockState;
@@ -56,7 +64,8 @@ import java.util.List;
  * changed to complete the rocket structure
  * Also will be used to "build" the rocket components from the placed frames, control fuel flow etc
  **/
-public class TileRocketAssemblingMachine extends TileEntityRFConsumer implements IButtonInventory, INetworkMachine, IDataSync, IModularInventory, IProgressBar, ILinkableTile {
+@Optional.Interface(iface="ic2.api.energy.tile.IEnergySink", modid="ic2")
+public class TileRocketAssemblingMachine extends TileEntityRFConsumer implements IButtonInventory, INetworkMachine, IDataSync, IModularInventory, IProgressBar, ILinkableTile, IEnergySink {
 
 	private final static int MAXSCANDELAY = 10;
 	private final static int ENERGYFOROP = 100;
@@ -126,6 +135,7 @@ public class TileRocketAssemblingMachine extends TileEntityRFConsumer implements
 	@Override
 	public void invalidate() {
 		super.invalidate();
+		if(Loader.isModLoaded("ic2")) IC2Hook.unload(this);
 		MinecraftForge.EVENT_BUS.unregister(this);
 		for(HashedBlockPosition pos : blockPos) {
 			TileEntity tile = world.getTileEntity(pos.getBlockPos());
@@ -138,6 +148,7 @@ public class TileRocketAssemblingMachine extends TileEntityRFConsumer implements
 	@Override
 	public void onChunkUnload() {
 		super.onChunkUnload();
+		if(Loader.isModLoaded("ic2")) IC2Hook.unload(this);
 		MinecraftForge.EVENT_BUS.unregister(this);
 	}
 
@@ -1019,5 +1030,51 @@ public class TileRocketAssemblingMachine extends TileEntityRFConsumer implements
 				PacketHandler.sendToPlayersTrackingEntity(new PacketMachine(this, (byte)3), rocket);
 			}
 		}
+	}
+
+
+	@Override
+	public boolean hasCapability(Capability<?> c, EnumFacing f) {
+		if(EnergyGate.blocks(this, c))
+			return false;
+		return super.hasCapability(c, f);
+	}
+
+	@Override
+	public <T> T getCapability(Capability<T> c, EnumFacing f) {
+		if(EnergyGate.blocks(this, c))
+			return null;
+		return super.getCapability(c, f);
+	}
+
+	@Override
+	public void onLoad() {
+		super.onLoad();
+		if(!Loader.isModLoaded("ic2")) return;
+		IC2Hook.load(this);
+	}
+
+	@Optional.Method(modid="ic2")
+	@Override
+	public boolean acceptsEnergyFrom(IEnergyEmitter e, EnumFacing s) {
+		return true;
+	}
+
+	@Optional.Method(modid="ic2")
+	@Override
+	public double getDemandedEnergy() {
+		return EnergyGate.demand(this);
+	}
+
+	@Optional.Method(modid="ic2")
+	@Override
+	public int getSinkTier() {
+		return 2;
+	}
+
+	@Optional.Method(modid="ic2")
+	@Override
+	public double injectEnergy(EnumFacing f, double a, double v) {
+		return EnergyGate.inject(this, a);
 	}
 }

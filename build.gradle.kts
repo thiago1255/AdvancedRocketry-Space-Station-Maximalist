@@ -111,45 +111,27 @@ fancyGradle {
 }
 
 repositories {
-    mavenCentral()
-    maven {
-        name = "mezz.jei"
-        url = uri("https://dvs1.progwml6.com/files/maven/")
-    }
-    ivy {
-        name = "industrialcraft-2"
-        artifactPattern("http://jenkins.ic2.player.to/job/IC2_111/39/artifact/build/libs/[module]-[revision].[ext]")
-    }
-    maven {
-        // location of a maven mirror for JEI files, as a fallback
-        name = "ModMaven"
-        url = uri("https://modmaven.k-4u.nl")
-    }
-    maven {
-        name = "Galacticraft"
-        url = uri("https://maven.galacticraft.dev/repository/legacy-releases/")
-    }
-    maven {
-        name = "LibVulpes"
-        url = uri("http://maven.dmodoomsirius.me/")
-        isAllowInsecureProtocol = true
-    }
-    flatDir {
-        dirs("libs")
-    }
+	mavenCentral()
+	maven {
+		name = "CurseMaven"
+		url = uri("https://cursemaven.com")
+		content { includeGroup("curse.maven") }
+	}
+	flatDir {
+		dirs("libs")
+	}
 }
 
 dependencies {
-    minecraft(group = "net.minecraftforge", name = "forge", version = "$mcVersion-$forgeVersion")
+	minecraft(group = "net.minecraftforge", name = "forge", version = "$mcVersion-$forgeVersion")
 
-    compileOnly("net.industrial-craft:industrialcraft-2:$icVersion:dev")
-    //implementation("zmaster587.libVulpes:LibVulpes:$mcVersion-$libVulpesVersion-$libVulpesBuildNum-deobf")
+	compileOnly(fg.deobf("curse.maven:industrial-craft-242638:2755280"))
+	compileOnly(fg.deobf("curse.maven:galacticraft-legacy-564236:6364107"))
 
-    compileOnly(fg.deobf("dev.galacticraft:galacticraft-legacy:$gcVersion"))
+	compileOnly(fg.deobf("curse.maven:jei-238222:9728557"))
+	runtimeOnly(fg.deobf("curse.maven:jei-238222:9728557"))
 
-    compileOnly(fg.deobf("mezz.jei:jei_${mcVersion}:${jeiVersion}:api"))
-    runtimeOnly(fg.deobf("mezz.jei:jei_${mcVersion}:${jeiVersion}"))
-    implementation ("zmaster587.libVulpes:libVulpes:1.12.2-0.4.2+:deobf")
+	implementation(fg.deobf("curse.maven:libvulpes-236541:3801015"))
 }
 
 tasks.processResources {
