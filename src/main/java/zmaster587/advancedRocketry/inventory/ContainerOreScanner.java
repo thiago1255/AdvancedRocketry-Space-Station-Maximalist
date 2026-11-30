@@ -7,24 +7,24 @@ import net.minecraft.inventory.Container;
 import net.minecraft.inventory.Slot;
 import net.minecraft.item.ItemStack;
 import net.minecraftforge.oredict.OreDictionary;
-import zmaster587.advancedRocketry.satellite.SatelliteOreMapping;
 
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
-public class ContainerOreMappingSatellite extends Container {
+public class ContainerOreScanner extends Container {
 
+	private int selectedSlot = -1;
 
-	private SatelliteOreMapping inv;
-
-	ContainerOreMappingSatellite(SatelliteOreMapping inv, InventoryPlayer inventoryPlayer) {
+	ContainerOreScanner(InventoryPlayer inventoryPlayer) {
 		super();
-		this.inv = inv;
-		inv.setSelectedSlot(-1);
 		// Player hotbar
 		for (int j1 = 0; j1 < 9; j1++) {
 			addSlotToContainer(new Slot(inventoryPlayer, j1, 13 + j1 * 18, 155));
 		}
+	}
+
+	public int getSelectedSlot() {
+		return selectedSlot;
 	}
 
 	@Override
@@ -37,15 +37,15 @@ public class ContainerOreMappingSatellite extends Container {
 					stack =  player.inventory.getStackInSlot(slot);
 				else stack = ItemStack.EMPTY;
 
-				if(inv != null && dragType == 0)
+				if(dragType == 0)
 					//Check if anything is in the slot and set the slot value if it is
 					if(stack.isEmpty()) {
-						inv.setSelectedSlot(-1);
+						selectedSlot = -1;
 					}
 					else
 						for(int id : OreDictionary.getOreIDs(stack)) {
 							if(OreDictionary.getOreName(id).startsWith("ore") || OreDictionary.getOreName(id).startsWith("gem") || OreDictionary.getOreName(id).startsWith("dust")) {
-								inv.setSelectedSlot(slot);
+								selectedSlot = slot;
 							}
 
 						}

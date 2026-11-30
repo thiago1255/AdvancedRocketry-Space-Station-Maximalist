@@ -13,7 +13,7 @@ import net.minecraft.world.World;
 import org.lwjgl.input.Keyboard;
 import org.lwjgl.opengl.GL11;
 import zmaster587.advancedRocketry.client.render.ClientDynamicTexture;
-import zmaster587.advancedRocketry.satellite.SatelliteOreMapping;
+import zmaster587.advancedRocketry.satellite.OreMapper;
 import zmaster587.libVulpes.LibVulpes;
 import zmaster587.libVulpes.render.RenderHelper;
 import zmaster587.libVulpes.util.VulpineMath;
@@ -22,7 +22,7 @@ import javax.annotation.Nonnull;
 import java.io.IOException;
 import java.nio.IntBuffer;
 
-public class GuiOreMappingSatellite extends GuiContainer {
+public class GuiOreScanner extends GuiContainer {
 
 	private ClientDynamicTexture texture;
 	private Thread currentMapping;
@@ -43,24 +43,19 @@ public class GuiOreMappingSatellite extends GuiContainer {
 	private static final ResourceLocation backdrop = new ResourceLocation("advancedrocketry", "textures/gui/VideoSatallite.png");
 	private int[][] oreMap;
 	private World world;
-	private SatelliteOreMapping satellite;
+	private final ContainerOreScanner container;
 
-	public GuiOreMappingSatellite(SatelliteOreMapping satellite,EntityPlayer inventoryPlayer) {
-		super( new ContainerOreMappingSatellite(satellite,inventoryPlayer.inventory));
+	public GuiOreScanner(EntityPlayer inventoryPlayer) {
+		super( new ContainerOreScanner(inventoryPlayer.inventory));
 		world = inventoryPlayer.world;
+		container = (ContainerOreScanner)inventorySlots;
 
 		prevSlot = -1;
-		this.satellite = satellite;
-		//masterConsole = satellite;
 		playerPosX = xCenter = (int) inventoryPlayer.posX;
 		playerPosZ = zCenter = (int) inventoryPlayer.posZ;
 
 		//Max zoom is 128
-		maxZoom = (int) Math.pow(2, satellite.getZoomRadius());
-		zoomScale = satellite.getZoomRadius();
-
-		if(maxZoom == 1)
-			this.satellite = null;
+		maxZoom = (int) Math.pow(2, OreMapper.ZOOM_RADIUS);
 		scanSize = maxZoom;
 
 		prevWorldTickTime = world.getTotalWorldTime();
@@ -72,7 +67,7 @@ public class GuiOreMappingSatellite extends GuiContainer {
 	private Runnable mapper = new Runnable() {
 		@Override
 		public void run() {
-			oreMap = satellite.scanChunk(world, xCenter, zCenter, scanSize/2, radius, zoomScale);
+			oreMap = OreMapper.scanChunk(world, xCenter, zCenter, scanSize/2, radius, zoomScale);
 			merged = oreMap != null && !Thread.interrupted();
 		}
 	};
@@ -88,18 +83,15 @@ public class GuiOreMappingSatellite extends GuiContainer {
 
 		@Override
 		public void run() {
-			oreMap = satellite.scanChunk(world, xCenter, zCenter, scanSize/2, radius, myBlock, zoomScale);
+			oreMap = OreMapper.scanChunk(world, xCenter, zCenter, scanSize/2, radius, myBlock, zoomScale);
 			merged = oreMap != null && !Thread.interrupted();
 		}
 	}
 
-	//Don't pause the game whilst player is looking at the satellite
+	//Don't pause the game whilst player is looking at the scanner
 	public boolean doesGuiPauseGame(){ return false; }
 
 	private void runMapperWithSelection() {
-		if(satellite == null)
-			return;
-
 		currentMapping.interrupt();
 		resetTexture();
 		if(prevSlot == -1) {
@@ -121,8 +113,8 @@ public class GuiOreMappingSatellite extends GuiContainer {
 		int xOffset = 47 + (width - 240) / 2, yOffset = 20 + (height - 192) / 2;
 
 		//Get selected slot and begin scan!
-		if(button == 0 && satellite.getSelectedSlot() != prevSlot) {
-			prevSlot = satellite.getSelectedSlot();
+		if(button == 0 && container.getSelectedSlot() != prevSlot) {
+			prevSlot = container.getSelectedSlot();
 			runMapperWithSelection();
 		}
 
@@ -140,8 +132,6 @@ public class GuiOreMappingSatellite extends GuiContainer {
 		}
 
 	}
-
-
 
 	@Override
 	protected void keyTyped(char c, int i) throws IOException {
@@ -205,11 +195,9 @@ public class GuiOreMappingSatellite extends GuiContainer {
 
 		ItemStack stack = inventorySlots.getSlot(0).getStack();
 
-		if(satellite != null) {
-			currentMapping = new Thread(mapper);
-			currentMapping.setName("Ore Scan");
-			currentMapping.start();
-		}
+		currentMapping = new Thread(mapper);
+		currentMapping.setName("Ore Scan");
+		currentMapping.start();
 	}
 
 	//Reset the texture and prevent memory leaks
@@ -226,8 +214,6 @@ public class GuiOreMappingSatellite extends GuiContainer {
 		if(currentMapping != null)
 			currentMapping.interrupt();
 	}
-
-
 
 	@Override
 	protected void drawGuiContainerForegroundLayer(int p_146979_1_,	int p_146979_2_) {
@@ -275,7 +261,7 @@ public class GuiOreMappingSatellite extends GuiContainer {
 
 		//If a slot is selected draw an indicator
 		int slot;
-		if(satellite != null && (slot = satellite.getSelectedSlot()) != -1) {
+		if((slot = satellite.getSelectedSlot()) != -1) {
 
 			GlStateManager.disableTexture2D();
 			GlStateManager.color(0f, 0.8f, 0f, 1f);
