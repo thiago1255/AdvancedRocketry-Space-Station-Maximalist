@@ -11,10 +11,9 @@ import javax.annotation.Nonnull;
 import java.util.ArrayList;
 import java.util.List;
 
-public class OreMapper extends SatelliteBase  {
+public class OreMapper {
 
 	public static final int ZOOM_RADIUS = 7;
-
 	public static ArrayList<Integer> oreList = new ArrayList<>();
 
 	public boolean canBeginScan() {

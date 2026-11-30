@@ -8,7 +8,7 @@ Intended to make some features (some already suggested including):
 - [x] Remove microwave generator (can be re-added if someone asked)
 - [ ] Add blocks on space stations to replace sattelites
 - [ ] Add a way to capture meteors instead of mining missions
-- [ ] Add a way to collect gas instead of missions ?
+- [ ] Gas collection probe on space station
 - [ ] Antennas to exchange data
 - [x] Option to make EU the only energy accepted: allowFE (for modpacks with energy type lore)
 - [ ] Option to make force field projector require energy to operate

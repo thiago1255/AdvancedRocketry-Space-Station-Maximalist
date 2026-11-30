@@ -13,7 +13,7 @@ import net.minecraft.world.World;
 import org.lwjgl.input.Keyboard;
 import org.lwjgl.opengl.GL11;
 import zmaster587.advancedRocketry.client.render.ClientDynamicTexture;
-import zmaster587.advancedRocketry.satellite.OreMapper;
+import zmaster587.advancedRocketry.util.OreMapper;
 import zmaster587.libVulpes.LibVulpes;
 import zmaster587.libVulpes.render.RenderHelper;
 import zmaster587.libVulpes.util.VulpineMath;
@@ -261,7 +261,7 @@ public class GuiOreScanner extends GuiContainer {
 
 		//If a slot is selected draw an indicator
 		int slot;
-		if((slot = satellite.getSelectedSlot()) != -1) {
+		if((slot = container.getSelectedSlot()) != -1) {
 
 			GlStateManager.disableTexture2D();
 			GlStateManager.color(0f, 0.8f, 0f, 1f);
