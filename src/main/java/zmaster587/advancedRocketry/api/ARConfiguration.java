@@ -424,7 +424,7 @@ public class ARConfiguration {
 		arConfig.laserDrillPlanet = config.get(Configuration.CATEGORY_GENERAL, "laserDrillPlanet", false, "If true the orbital laser will actually mine blocks on the planet below").getBoolean();
 		String[] str = config.getStringList("spaceLaserDimIdBlackList", Configuration.CATEGORY_GENERAL, new String[] {}, "Laser drill will not mine these dimension");
 		arConfig.allowFE = config.get(Configuration.CATEGORY_GENERAL, "allowFE", true, "If false, machines accept only EU (from IC2), denying FE/RF.").getBoolean();
-		arConfig.forceFieldEnergyUse = config.get(Configuration.CATEGORY_GENERAL, "forceFieldEnergyUse", 0, "Ammount of energy required to force field projector operate for each 5 ticks", 0, Integer.MAX_VALUE).getInt();
+		arConfig.forceFieldEnergyUse = config.get(Configuration.CATEGORY_GENERAL, "forceFieldEnergyUse", 0, "Amount of energy required to force field projector operate for each 5 ticks", 0, 1024).getInt();
 		arConfig.enableGravityController = config.get(Configuration.CATEGORY_GENERAL, "enableGravityMachine", true, "If false the gravity controller cannot be built or used").getBoolean();
 
 		//Oxygen
@@ -1049,7 +1049,7 @@ public class ARConfiguration {
 	public boolean allowFE;
 
 	@ConfigProperty
-	public int forceFieldEnergyUse
+	public int forceFieldEnergyUse;
 
 	@ConfigProperty(needsSync=true)
 	public boolean planetsMustBeDiscovered;

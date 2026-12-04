@@ -135,15 +135,13 @@ public class TileForceFieldProjector extends TileEntityRFConsumer implements IEn
 
 	@Override
 	public boolean hasCapability(Capability<?> c, EnumFacing f) {
-		if(!needsEnergy() || EnergyGate.blocks(this, c))
-			return false;
+		if(EnergyGate.blocks(this, c)) return false;
 		return super.hasCapability(c, f);
 	}
 
 	@Override
 	public <T> T getCapability(Capability<T> c, EnumFacing f) {
-		if(!needsEnergy() || EnergyGate.blocks(this, c))
-			return null;
+		if(EnergyGate.blocks(this, c)) return null;
 		return super.getCapability(c, f);
 	}
 
