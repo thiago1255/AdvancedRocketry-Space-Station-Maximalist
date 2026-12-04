@@ -18,7 +18,6 @@ public class StatsRocket {
 
 	private int thrust;
 	private int weight;
-	private float drillingPower;
 	private String fuelFluid;
 	private String oxidizerFluid;
 	private String workingFluid;
@@ -82,7 +81,6 @@ public class StatsRocket {
 		fuelRateMonopropellant = 0;
 		fuelRateBipropellant = 0;
 		fuelRateOxidizer = 0;
-		drillingPower = 0f;
 		orbitHeight = ARConfiguration.getCurrentConfig().orbit;
 		injectionBurnLenghtMult = 1;
 		pilotSeatPos = new HashedBlockPosition(0,0,0);
@@ -118,7 +116,6 @@ public class StatsRocket {
 	public String getFuelFluid() {return fuelFluid;}
 	public String getOxidizerFluid() {return oxidizerFluid;}
 	public String getWorkingFluid() {return workingFluid;}
-	public float getDrillingPower() {return drillingPower;}
 	public void setDrillingPower(float power) {drillingPower = power;}
 	public float getAcceleration(float gravitationalMultiplier) { return (getThrust() - (weight * ((ARConfiguration.getCurrentConfig().gravityAffectsFuel) ? gravitationalMultiplier : 1)))/10000f; }
 	public List<Vector3F<Float>> getEngineLocations() { return engineLoc; }
@@ -172,7 +169,6 @@ public class StatsRocket {
 		stat.fuelFluid = this.fuelFluid;
 		stat.oxidizerFluid = this.oxidizerFluid;
 		stat.workingFluid = this.workingFluid;
-		stat.drillingPower = this.drillingPower;
 
 		for(FuelType type : FuelType.values()) {
 			stat.setFuelAmount(type, this.getFuelAmount(type));
@@ -534,7 +530,6 @@ public class StatsRocket {
 
 		stats.setInteger("thrust", this.thrust);
 		stats.setInteger("weight", this.weight);
-		stats.setFloat("drillingPower", this.drillingPower);
 		stats.setString("fuelFluid", this.fuelFluid);
 		stats.setString("oxidizerFluid", this.oxidizerFluid);
 		stats.setString("workingFluid", this.workingFluid);
@@ -624,7 +619,6 @@ public class StatsRocket {
 			this.fuelFluid = stats.getString("fuelFluid");
 			this.oxidizerFluid = stats.getString("oxidizerFluid");
 			this.workingFluid = stats.getString("workingFluid");
-			this.drillingPower = stats.getFloat("drillingPower");
 
 			this.fuelMonopropellant = stats.getInteger("fuelMonopropellant");
 			this.fuelBipropellant = stats.getInteger("fuelBipropellant");

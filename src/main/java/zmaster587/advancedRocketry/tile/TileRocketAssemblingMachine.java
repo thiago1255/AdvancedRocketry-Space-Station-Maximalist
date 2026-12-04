@@ -261,7 +261,7 @@ public class TileRocketAssemblingMachine extends TileEntityRFConsumer implements
 		int fuelCapacityOxidizer = 0;
 		int fuelCapacityNuclearWorkingFluid = 0;
 		int numBlocks = 0;
-		float drillPower = 0f;
+
 		stats.reset();
 
 		int actualMinX = (int)bb.maxX,
@@ -365,10 +365,6 @@ public class TileRocketAssemblingMachine extends TileEntityRFConsumer implements
 								stats.addPassengerSeat((int) (x), yCurr - actualMinY, (int) (z));
 							}
 
-							if(block instanceof IMiningDrill) {
-								drillPower += ((IMiningDrill)block).getMiningSpeed(world, currBlockPos);
-							}
-
 							TileEntity tile= world.getTileEntity(currBlockPos);
 							if(tile instanceof TileSatelliteHatch)
 								hasSatellite = true;
@@ -403,7 +399,6 @@ public class TileRocketAssemblingMachine extends TileEntityRFConsumer implements
 			//Non-fuel stats
 			stats.setWeight(numBlocks);
 			stats.setThrust(Math.max(Math.max(thrustMonopropellant, thrustBipropellant), thrustNuclearTotalLimit));
-			stats.setDrillingPower(drillPower);
 
 			//Total stats, used to check if the user has tried to apply two or more types of thrust/fuel
 			int totalFuel = fuelCapacityBipropellant + fuelCapacityNuclearWorkingFluid + fuelCapacityMonopropellant;

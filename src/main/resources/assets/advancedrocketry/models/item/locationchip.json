@@ -1,3 +1,4 @@
 {
-    "parent": "advancedrocketry:block/satelliteHatch"
+	"parent": "item/generated",
+	"textures": { "layer0": "advancedrocketry:itemssatelliteIdChip" }
 }

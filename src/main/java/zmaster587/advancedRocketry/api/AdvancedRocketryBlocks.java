@@ -63,7 +63,6 @@ public class AdvancedRocketryBlocks {
 	public static Block blockCrystal;
 	public static Block blockOrientationController;
 	public static Block blockGravityController;
-	public static Block blockDrill;
 	public static Block blockFluidPipe;
 	public static Block blockDataPipe;
 	public static Block blockSolarPanel;
@@ -71,7 +70,6 @@ public class AdvancedRocketryBlocks {
 	public static Block blockLoader;
 	public static Block blockBiomeScanner;
 	public static Block blockPressureTank;
-	public static Block blockIntake;
 	public static Block blockNitrogenFluid;
 	public static Block blockCircleLight;
 	public static Block blockEnergyPipe;
