@@ -20,7 +20,7 @@ Intended to make some features (some already suggested including):
 - [ ] Antennas to exchange data
 - [ ] Interferometer
 - [ ] Option to make EU the only energy accepted and generated: allowFE (for modpacks with energy type lore)
-- [ ] Option to make force field projector require energy to operate
+- [x] Option to make force field projector require energy to operate
 - [ ] Option to make warp core require energy to operate
 - [ ] Option to require nitrogen AND oxygen to breatable air
 - [ ] Add propulsors required to rotate/move space station
