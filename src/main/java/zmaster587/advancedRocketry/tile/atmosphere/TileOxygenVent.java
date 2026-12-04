@@ -167,7 +167,7 @@ public class TileOxygenVent extends TileInventoriedRFConsumerTank implements IBl
 	public void invalidate() {
 		super.invalidate();
 
-		if(!Loader.isModLoaded("ic2")) IC2Hook.unload(this);
+		if(Loader.isModLoaded("ic2")) IC2Hook.unload(this);
 
 		AtmosphereHandler atmhandler = AtmosphereHandler.getOxygenHandler(this.world.provider.getDimension());
 		if(atmhandler != null)

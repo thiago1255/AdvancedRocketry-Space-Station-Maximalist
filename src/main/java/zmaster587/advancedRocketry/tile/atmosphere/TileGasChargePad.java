@@ -126,9 +126,7 @@ public class TileGasChargePad extends TileInventoriedRFConsumerTank implements I
 	}
 
 	@Override
-	public void performFunction() {
-
-	}
+	public void performFunction() {}
 
 	@Override
 	public List<ModuleBase> getModules(int ID, EntityPlayer player) {

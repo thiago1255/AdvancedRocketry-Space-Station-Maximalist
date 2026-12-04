@@ -1,0 +1,13 @@
+{"type": "minecraft:crafting_shapeless",
+"ingredients":
+[
+	{
+		"item": "advancedrocketry:ic",
+		"data": 0
+	}
+],
+"result":
+{
+	"item": "advancedrocketry:locationchip",
+	"count": 1
+}}
