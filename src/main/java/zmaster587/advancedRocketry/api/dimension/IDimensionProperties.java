@@ -139,11 +139,6 @@ public interface IDimensionProperties {
 	int getAtmosphereDensity();
 
 	/**
-	 * @return true if terraforming activity has changed the planet properties
-	 */
-	boolean isTerraformed();
-
-	/**
 	 * @return reource location of the planet
 	 */
 	ResourceLocation getPlanetIcon();
@@ -172,12 +167,6 @@ public interface IDimensionProperties {
 	 * @return id of the parent planet
 	 */
 	int getParentPlanet();
-
-	/**
-	 * Set the atmosphere like the terraformer does, can trigger terraform event
-	 * @param i new atmosphere density
-	 */
-	void setAtmosphereDensity(int i);
 
 	// Client side only
 	ResourceLocation getPlanetIconLEO();

@@ -942,15 +942,6 @@ public class DimensionManager implements IGalaxy {
 					}
 				}
 
-				
-				if(loadedPlanets.containsKey(properties.getId()))
-				{
-					DimensionProperties loadedDim = (DimensionProperties)loadedPlanets.get(properties.getId());
-					if(loadedDim != null)
-					{
-						properties.copyTerraformedBiomes(loadedDim);
-					}
-				}
 				if(properties.isNativeDimension)
 					DimensionManager.getInstance().registerDim(properties, properties.isNativeDimension);
 				//TODO: add properties fromXML

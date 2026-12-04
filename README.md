@@ -4,8 +4,8 @@
 
 Intended to make some features (some already suggested including):
 
-- [ ] Remove sattelites, gas & mining mission: **BY REQUEST THIS AND OTHERS CAN BE RE-ADDED ON ANOTHER BRANCH**
-- [ ] Remove microwave generator & terraforming: **BY REQUEST THIS AND OTHERS CAN BE RE-ADDED ON ANOTHER BRANCH**
+- [x] Remove sattelites, gas & mining mission: **BY REQUEST THIS AND OTHERS CAN BE RE-ADDED ON ANOTHER BRANCH**
+- [x] Remove microwave generator & terraforming: **BY REQUEST THIS AND OTHERS CAN BE RE-ADDED ON ANOTHER BRANCH**
 - [ ] Remove monopropelent rocket (keep bipropelent and nuclear): **BY REQUEST THIS AND OTHERS CAN BE RE-ADDED ON ANOTHER BRANCH**
 - [ ] Remove the hability to use warp core on rocket
 - [ ] Location chip to replace sattelite id chip, with some use like with biome scanner

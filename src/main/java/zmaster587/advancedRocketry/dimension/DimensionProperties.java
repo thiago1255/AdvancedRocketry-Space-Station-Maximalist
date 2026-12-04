@@ -171,8 +171,6 @@ public class DimensionProperties implements Cloneable, IDimensionProperties {
 		UNKNOWN(new ResourceLocation("advancedrocketry:textures/planets/Unknown.png"))
 		;
 
-
-
 		private ResourceLocation resource;
 		private ResourceLocation resourceLEO;
 
@@ -205,8 +203,6 @@ public class DimensionProperties implements Cloneable, IDimensionProperties {
 
 	public static final int MAX_GRAVITY = 400;
 	public static final int MIN_GRAVITY = 0;
-
-
 
 	//True if dimension is managed and created by AR (false otherwise)
 	public boolean isNativeDimension;
@@ -249,10 +245,10 @@ public class DimensionProperties implements Cloneable, IDimensionProperties {
 	public float[] sunriseSunsetColors;
 	//public ExtendedBiomeProperties biomeProperties;
 	private LinkedList<BiomeEntry> allowedBiomes;
-	private LinkedList<BiomeEntry> terraformedBiomes;
+
 	private LinkedList<BiomeEntry> craterBiomeWeights;
 	private boolean isRegistered = false;
-	private boolean isTerraformed = false;
+
 	public boolean hasRings;
 	public boolean hasRivers;
 	public List<ItemStack> requiredArtifacts;
@@ -300,7 +296,7 @@ public class DimensionProperties implements Cloneable, IDimensionProperties {
 		craterOres = new ArrayList<>();
 
 		allowedBiomes = new LinkedList<>();
-		terraformedBiomes = new LinkedList<>();
+
 		craterBiomeWeights = new LinkedList<>();
 		requiredArtifacts = new LinkedList<>();
 		isNativeDimension = true;
@@ -338,11 +334,6 @@ public class DimensionProperties implements Cloneable, IDimensionProperties {
 	public DimensionProperties(int id, boolean shouldRegister) {
 		this(id);
 		isStation = !shouldRegister;
-	}
-	
-	public void copyTerraformedBiomes(DimensionProperties props) {
-		this.terraformedBiomes = props.terraformedBiomes;
-		this.isTerraformed = props.isTerraformed;
 	}
 
 	@Override
@@ -508,7 +499,6 @@ public class DimensionProperties implements Cloneable, IDimensionProperties {
 	 */
 	public ResourceLocation getPlanetIcon() {
 
-
 		if(!customIcon.isEmpty())
 		{
 			try {
@@ -580,7 +570,6 @@ public class DimensionProperties implements Cloneable, IDimensionProperties {
 
 		AtmosphereTypes atmType = AtmosphereTypes.getAtmosphereTypeFromValue(atmosphereDensity);
 		Temps tempType = Temps.getTempFromValue(getAverageTemp());
-
 
 		if(isGasGiant())
 			return PlanetIcons.GASGIANTBLUE.resourceLEO;
@@ -720,31 +709,8 @@ public class DimensionProperties implements Cloneable, IDimensionProperties {
 		return parentPlanet != Constants.INVALID_PLANET && parentPlanet != SpaceObjectManager.WARPDIMID;
 	}
 
-	/**
-	 * @return true if terraformed
-	 */
-	public boolean isTerraformed() {
-		return isTerraformed;
-	}
-
 	public int getAtmosphereDensity() {
 		return atmosphereDensity;
-	}
-
-	public void setAtmosphereDensity(int atmosphereDensity) {
-
-		int prevAtm = this.atmosphereDensity;
-		this.atmosphereDensity = atmosphereDensity;
-
-		if (AtmosphereTypes.getAtmosphereTypeFromValue(prevAtm) != AtmosphereTypes.getAtmosphereTypeFromValue(this.atmosphereDensity)) {
-			setTerraformedBiomes(getViableBiomes());
-			isTerraformed = true;
-
-			((ChunkManagerPlanet)((WorldProviderPlanet)net.minecraftforge.common.DimensionManager.getProvider(getId())).chunkMgrTerraformed).resetCache();
-
-		}
-
-		PacketHandler.sendToAll(new PacketDimInfo(getId(), this));
 	}
 
 	public void setAtmosphereDensityDirect(int atmosphereDensity) {
@@ -834,7 +800,6 @@ public class DimensionProperties implements Cloneable, IDimensionProperties {
 		peakInsolationMultiplierWithoutAtmosphere = AstronomicalBodyHelper.getStellarBrightness(star, getSolarOrbitalDistance()) * 1.308d;
 		return peakInsolationMultiplierWithoutAtmosphere;
 	}
-
 
 	public boolean isAsteroid() {
 		return generatorType == Constants.GENTYPE_ASTEROID;
@@ -933,10 +898,6 @@ public class DimensionProperties implements Cloneable, IDimensionProperties {
 	 */
 	public List<BiomeEntry> getBiomes() {
 		return allowedBiomes;
-	}
-
-	public List<BiomeEntry> getTerraformedBiomes() {
-		return terraformedBiomes;
 	}
 
 	/**
@@ -1117,11 +1078,6 @@ public class DimensionProperties implements Cloneable, IDimensionProperties {
 		}
 	}
 
-	public void setTerraformedBiomes(List<Biome> biomes) {
-		terraformedBiomes.clear();
-		terraformedBiomes.addAll(getBiomesEntries(biomes));
-	}
-
 	/**
 	 * Adds all biomes of this type to the list of biomes allowed to generate
 	 * @param type
@@ -1222,7 +1178,6 @@ public class DimensionProperties implements Cloneable, IDimensionProperties {
 
 	private void readFromTechnicalNBT(NBTTagCompound nbt)
 	{
-		isTerraformed = nbt.getBoolean("terraformed");
 		NBTTagList list;
 		if(nbt.hasKey("beaconLocations")) {
 			list = nbt.getTagList("beaconLocations", NBT.TAG_INT_ARRAY);
@@ -1235,22 +1190,6 @@ public class DimensionProperties implements Cloneable, IDimensionProperties {
 		}
 		else
 			beaconLocations.clear();
-		
-		
-		//Load biomes
-		if(nbt.hasKey("biomesTerra")) {
-
-			terraformedBiomes.clear();
-			int[] biomeIds = nbt.getIntArray("biomesTerra");
-			List<Biome> biomesList = new ArrayList<>();
-
-
-			for (int biomeId : biomeIds) {
-				biomesList.add(AdvancedRocketryBiomes.instance.getBiomeById(biomeId));
-			}
-
-			terraformedBiomes.addAll(getBiomesEntries(biomesList));
-		}
 	}
 
 	public void readFromNBT(NBTTagCompound nbt) {
@@ -1300,7 +1239,6 @@ public class DimensionProperties implements Cloneable, IDimensionProperties {
 				Arrays.fill(biomeWeights, 30);
 			}
 			List<BiomeEntry> biomesList = new ArrayList<>();
-
 
 			for(int i = 0; i < biomeIds.length; i++) {
 				biomesList.add(new BiomeEntry(AdvancedRocketryBiomes.instance.getBiomeById(biomeIds[i]), biomeWeights[i]));
@@ -1377,7 +1315,7 @@ public class DimensionProperties implements Cloneable, IDimensionProperties {
 			originalAtmosphereDensity = nbt.getInteger("originalAtmosphereDensity");
 		else 
 			originalAtmosphereDensity = atmosphereDensity;
-        
+
 		peakInsolationMultiplier = nbt.getDouble("peakInsolationMultiplier");
 		peakInsolationMultiplierWithoutAtmosphere = nbt.getDouble("peakInsolationMultiplierWithoutAtmosphere");
 		averageTemperature = nbt.getInteger("avgTemperature");
@@ -1398,7 +1336,6 @@ public class DimensionProperties implements Cloneable, IDimensionProperties {
 		geodeFrequencyMultiplier = nbt.getFloat("geodeFrequencyMultiplier");
 		craterFrequencyMultiplier = nbt.getFloat("craterFrequencyMultiplier");
 		volcanoFrequencyMultiplier = nbt.getFloat("volcanoFrequencyMultiplier");
-		
 
 		//Hierarchy
 		if(nbt.hasKey("childrenPlanets")) {
@@ -1456,7 +1393,6 @@ public class DimensionProperties implements Cloneable, IDimensionProperties {
 
 	private void writeTechnicalNBT(NBTTagCompound nbt)
 	{
-		nbt.setBoolean("terraformed", isTerraformed);
 		NBTTagList list;
 		if(!beaconLocations.isEmpty()) {
 			list = new NBTTagList();
@@ -1465,16 +1401,6 @@ public class DimensionProperties implements Cloneable, IDimensionProperties {
 				list.appendTag(new NBTTagIntArray(new int[] {pos.x, pos.y, pos.z}));
 			}
 			nbt.setTag("beaconLocations", list);
-		}
-		
-		
-		if(!terraformedBiomes.isEmpty()) {
-			int[] biomeId = new int[terraformedBiomes.size()];
-			for(int i = 0; i < terraformedBiomes.size(); i++) {
-
-				biomeId[i] = Biome.getIdForBiome(terraformedBiomes.get(i).biome);
-			}
-			nbt.setIntArray("biomesTerra", biomeId);
 		}
 	}
 
@@ -1606,7 +1532,7 @@ public class DimensionProperties implements Cloneable, IDimensionProperties {
 		nbt.setFloat("geodeFrequencyMultiplier", geodeFrequencyMultiplier);
 		nbt.setFloat("craterFrequencyMultiplier", craterFrequencyMultiplier);
 		nbt.setFloat("volcanoFrequencyMultiplier", volcanoFrequencyMultiplier);
-		
+
 		//Hierarchy
 		if(!childPlanets.isEmpty()) {
 			Integer[] intList = new Integer[childPlanets.size()];
@@ -1637,7 +1563,6 @@ public class DimensionProperties implements Cloneable, IDimensionProperties {
 			nbt.setInteger("fillBlockMeta", fillerBlock.getBlock().getMetaFromState(fillerBlock));
 		}
 
-		
 		writeTechnicalNBT(nbt);
 	}
 
@@ -1710,10 +1635,8 @@ public class DimensionProperties implements Cloneable, IDimensionProperties {
 	@Override
 	public void setParentOrbitalDistance(int distance) {
 		this.orbitalDist = distance;
-
 	}
 
-	
 	public double[] getPlanetPosition()
 	{
 		double orbitalDistance = this.orbitalDist;

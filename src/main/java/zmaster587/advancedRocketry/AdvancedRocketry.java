@@ -306,7 +306,6 @@ public class AdvancedRocketry {
 		PacketHandler.INSTANCE.addDiscriminator(PacketStationUpdate.class);
 		PacketHandler.INSTANCE.addDiscriminator(PacketSpaceStationInfo.class);
 		PacketHandler.INSTANCE.addDiscriminator(PacketAtmSync.class);
-		PacketHandler.INSTANCE.addDiscriminator(PacketBiomeIDChange.class);
 		PacketHandler.INSTANCE.addDiscriminator(PacketStorageTileUpdate.class);
 		PacketHandler.INSTANCE.addDiscriminator(PacketLaserGun.class);
 		PacketHandler.INSTANCE.addDiscriminator(PacketAsteroidInfo.class);
@@ -314,8 +313,7 @@ public class AdvancedRocketry {
 		PacketHandler.INSTANCE.addDiscriminator(PacketInvalidLocationNotify.class);
 		PacketHandler.INSTANCE.addDiscriminator(PacketConfigSync.class);
 		PacketHandler.INSTANCE.addDiscriminator(PacketFluidParticle.class);
-		
-		
+
 		//if(zmaster587.advancedRocketry.api.Configuration.allowMakingItemsForOtherMods)
 		MinecraftForge.EVENT_BUS.register(this);
 

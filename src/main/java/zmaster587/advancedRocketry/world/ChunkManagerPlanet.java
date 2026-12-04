@@ -34,9 +34,6 @@ public class ChunkManagerPlanet extends BiomeProvider {
 
 	private List<BiomeEntry> biomes;
 
-	private static Field fBiomeCacheMap;
-	private static Field fBiomeCache;
-
 	public ChunkManagerPlanet(long seed, WorldType default1, String str, DimensionProperties properties) {
 
 		this.biomeCache = new BiomeCache(this);//new BiomeCacheExtended(this);
@@ -49,12 +46,6 @@ public class ChunkManagerPlanet extends BiomeProvider {
 
 		ReflectionHelper.setPrivateValue(BiomeProvider.class, this, this.genBiomes, "genBiomes", "field_76944_d");
 		ReflectionHelper.setPrivateValue(BiomeProvider.class, this, this.biomeIndexLayer, "biomeIndexLayer", "field_76945_e");
-		
-		fBiomeCache = ReflectionHelper.findField(BiomeCache.class, "cache", "field_76841_d");
-		fBiomeCache.setAccessible(true);
-
-		fBiomeCacheMap = ReflectionHelper.findField(BiomeCache.class, "cacheMap", "field_76843_c");
-		fBiomeCacheMap.setAccessible(true);
 	}
 
 
@@ -183,17 +174,6 @@ public class ChunkManagerPlanet extends BiomeProvider {
 		net.minecraftforge.event.terraingen.WorldTypeEvent.BiomeSize event = new net.minecraftforge.event.terraingen.WorldTypeEvent.BiomeSize(worldType, original);
 		net.minecraftforge.common.MinecraftForge.TERRAIN_GEN_BUS.post(event);
 		return event.getNewSize();
-	}
-
-
-	public void resetCache() {
-
-		try {
-			fBiomeCacheMap.set(this.biomeCache, new Long2ObjectOpenHashMap(4096));
-			((List)fBiomeCache.get(this.biomeCache)).clear();
-		} catch (Exception e) {
-			e.printStackTrace();
-		}
 	}
 
 	@Nonnull

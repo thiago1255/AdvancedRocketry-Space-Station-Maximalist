@@ -423,10 +423,6 @@ public class ARConfiguration {
 		arConfig.spaceLaserPowerMult = (float)config.get(Configuration.CATEGORY_GENERAL, "LaserDrillPowerMultiplier", 1d, "Power multiplier for the laser drill machine").getDouble();
 		arConfig.laserDrillPlanet = config.get(Configuration.CATEGORY_GENERAL, "laserDrillPlanet", false, "If true the orbital laser will actually mine blocks on the planet below").getBoolean();
 		String[] str = config.getStringList("spaceLaserDimIdBlackList", Configuration.CATEGORY_GENERAL, new String[] {}, "Laser drill will not mine these dimension");
-		arConfig.enableTerraforming = config.get(Configuration.CATEGORY_GENERAL, "EnableTerraforming", true,"Enables terraforming items and blocks").getBoolean();
-		arConfig.terraformingBlockSpeed = config.get(Configuration.CATEGORY_GENERAL, "biomeUpdateSpeed", 1, "How many blocks have the biome changed per tick.  Large numbers can slow the server down", Integer.MAX_VALUE, 1).getInt();
-		arConfig.terraformliquidRate = config.get(Configuration.CATEGORY_GENERAL, "TerraformerFluidConsumeRate", 40, "how many millibuckets/t are required to keep the terraformer running").getInt();
-		arConfig.allowTerraformNonAR = config.get(Configuration.CATEGORY_GENERAL, "allowTerraformingNonARWorlds", false, "If true dimensions not added by AR can be terraformed, including the overworld").getBoolean();
 		arConfig.allowFE = config.get(Configuration.CATEGORY_GENERAL, "allowFE", true, "If false, machines accept only EU (from IC2), denying FE/RF.").getBoolean();
 		arConfig.enableGravityController = config.get(Configuration.CATEGORY_GENERAL, "enableGravityMachine", true, "If false the gravity controller cannot be built or used").getBoolean();
 
@@ -982,9 +978,6 @@ public class ARConfiguration {
 	public int maxBiomesPerPlanet;
 
 	@ConfigProperty
-	public boolean enableTerraforming;
-
-	@ConfigProperty
 	public boolean blackListAllVanillaBiomes;
 
 	@ConfigProperty
@@ -1088,9 +1081,6 @@ public class ARConfiguration {
 	public boolean stationSkyOverride;
 
 	@ConfigProperty
-	public boolean allowTerraformNonAR;
-
-	@ConfigProperty
 	public float crystalliserMaximumGravity;
 
 	@ConfigProperty
@@ -1116,7 +1106,7 @@ public class ARConfiguration {
 
 	@ConfigProperty
 	public boolean generateVolcanos;
-	
+
 	@ConfigProperty(needsSync=true)
 	public boolean experimentalSpaceFlight;
 

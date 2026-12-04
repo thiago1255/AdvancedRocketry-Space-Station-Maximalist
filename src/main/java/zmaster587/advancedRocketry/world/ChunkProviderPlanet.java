@@ -23,7 +23,6 @@ import net.minecraftforge.event.terraingen.TerrainGen;
 import zmaster587.advancedRocketry.api.ARConfiguration;
 import zmaster587.advancedRocketry.dimension.DimensionManager;
 import zmaster587.advancedRocketry.dimension.DimensionProperties;
-import zmaster587.advancedRocketry.event.PlanetEventHandler;
 import zmaster587.advancedRocketry.util.OreGenProperties;
 import zmaster587.advancedRocketry.util.OreGenProperties.OreEntry;
 import zmaster587.advancedRocketry.world.decoration.*;
@@ -549,16 +548,6 @@ public class ChunkProviderPlanet implements IChunkGenerator {
 				}
 			}
 		}//Forge: End ICE
-
-
-		//If a planet is terraformed chenge upper blocks
-		if(zmaster587.advancedRocketry.api.ARConfiguration.getCurrentConfig().enableTerraforming && worldObj.provider.getClass() == WorldProviderPlanet.class) {
-
-			if(DimensionManager.getInstance().getDimensionProperties(worldObj.provider.getDimension()).isTerraformed()) {
-				Chunk chunk = worldObj.getChunkFromChunkCoords(x, z);
-				PlanetEventHandler.modifyChunk(worldObj, (WorldProviderPlanet)worldObj.provider, chunk);
-			}
-		}
 
 		net.minecraftforge.event.ForgeEventFactory.onChunkPopulate(false, this, this.worldObj, this.rand, x, z, flag);
 
