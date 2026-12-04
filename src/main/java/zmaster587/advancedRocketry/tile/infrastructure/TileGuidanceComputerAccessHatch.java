@@ -17,12 +17,10 @@ import net.minecraftforge.fml.relauncher.Side;
 import zmaster587.advancedRocketry.api.AdvancedRocketryBlocks;
 import zmaster587.advancedRocketry.api.EntityRocketBase;
 import zmaster587.advancedRocketry.api.IInfrastructure;
-import zmaster587.advancedRocketry.api.IMission;
 import zmaster587.advancedRocketry.block.multiblock.BlockARHatch;
 import zmaster587.advancedRocketry.entity.EntityRocket;
 import zmaster587.advancedRocketry.inventory.TextureResources;
 import zmaster587.advancedRocketry.item.ItemPlanetIdentificationChip;
-import zmaster587.advancedRocketry.item.ItemSatelliteIdentificationChip;
 import zmaster587.advancedRocketry.item.ItemStationChip;
 import zmaster587.advancedRocketry.tile.TileGuidanceComputer;
 import zmaster587.advancedRocketry.tile.TileRocketAssemblingMachine;
@@ -43,8 +41,8 @@ import java.util.List;
 
 public class TileGuidanceComputerAccessHatch extends TilePointer implements IInfrastructure, IInventory, IModularInventory, IToggleButton, INetworkMachine, ITickable {
 
-	private static final int buttonAutoEject = 0, buttonSatellite = 1, buttonPlanet = 2, buttonStation = 3, redstoneState = 4;
-	private ModuleToggleSwitch module_autoEject, module_satellite, module_planet, module_station;
+	private static final int buttonAutoEject = 0, buttonPlanet = 1, buttonStation = 2, redstoneState = 3;
+	private ModuleToggleSwitch module_autoEject, module_planet, module_station;
 	private boolean[] buttonState;
 	private boolean chipEjected;
 	EntityRocket rocket;
@@ -52,13 +50,12 @@ public class TileGuidanceComputerAccessHatch extends TilePointer implements IInf
 	RedstoneState state;
 
 	public TileGuidanceComputerAccessHatch() {
-		buttonState = new boolean[4];
+		buttonState = new boolean[3];
 		chipEjected = false;
 
 		redstoneControl = new ModuleRedstoneOutputButton(174, 4, redstoneState, "", this, LibVulpes.proxy.getLocalizedString("msg.guidanceComputerHatch.loadingState"));
 		state = RedstoneState.ON;
 		module_autoEject = new ModuleToggleSwitch(90, 15, buttonAutoEject, "", this, TextureResources.buttonAutoEject, LibVulpes.proxy.getLocalizedString("msg.guidanceComputerHatch.ejectonlanding"), 24, 24, false);
-		module_satellite = new ModuleToggleSwitch(64, 41, buttonSatellite, "", this, TextureResources.buttonAutoEject, LibVulpes.proxy.getLocalizedString("msg.guidanceComputerHatch.ejectonsatlanding"), 24, 24, false); 
 		module_planet = new ModuleToggleSwitch(90, 41, buttonPlanet, "", this, TextureResources.buttonAutoEject, LibVulpes.proxy.getLocalizedString("msg.guidanceComputerHatch.ejectonplanetlanding"), 24, 24, false);
 		module_station = new ModuleToggleSwitch(116, 41, buttonStation, "", this, TextureResources.buttonAutoEject, LibVulpes.proxy.getLocalizedString("msg.guidanceComputerHatch.ejectonstationlanding"), 24, 24, false);
 	}
@@ -236,8 +233,7 @@ public class TileGuidanceComputerAccessHatch extends TilePointer implements IInf
 		if(!chipEjected && buttonState[buttonAutoEject] && (guidanceComputer = this.rocket.storage.getGuidanceComputer()) != null ) {
 			ItemStack stack = guidanceComputer.getStackInSlot(0);
 			if(!stack.isEmpty()) {
-				if(		(stack.getItem() instanceof ItemSatelliteIdentificationChip && buttonState[buttonSatellite]) ||
-						(stack.getItem() instanceof ItemPlanetIdentificationChip && buttonState[buttonPlanet]) ||
+				if(		(stack.getItem() instanceof ItemPlanetIdentificationChip && buttonState[buttonPlanet]) ||
 						(stack.getItem() instanceof ItemStationChip && buttonState[buttonStation])) {
 					ejectChipFrom(guidanceComputer);
 					chipEjected = true;
@@ -279,15 +275,7 @@ public class TileGuidanceComputerAccessHatch extends TilePointer implements IInf
 		modules.add(new ModuleLimitedSlotArray(15, 15, this, 0, 1));
 		modules.add(redstoneControl);
 
-
 		modules.add(module_autoEject);
-
-
-
-		if(world.isRemote)
-			module_satellite.setBGColor(0xFF2a4bad);
-
-		modules.add(module_satellite);
 
 		if(world.isRemote)
 			module_planet.setBGColor(0xFF8fdc60);
@@ -305,7 +293,6 @@ public class TileGuidanceComputerAccessHatch extends TilePointer implements IInf
 
 	private void setModuleStates() {
 		module_station.setToggleState(buttonState[buttonStation]);
-		module_satellite.setToggleState(buttonState[buttonSatellite]);
 		module_autoEject.setToggleState(buttonState[buttonAutoEject]);
 		module_planet.setToggleState(buttonState[buttonPlanet]);
 	}
@@ -340,16 +327,6 @@ public class TileGuidanceComputerAccessHatch extends TilePointer implements IInf
 	@Override
 	public boolean canInteractWithContainer(EntityPlayer entity) {
 		return true;
-	}
-
-	@Override
-	public boolean linkMission(IMission mission) {
-		return false;
-	}
-
-	@Override
-	public void unlinkMission() {
-
 	}
 
 	@Override

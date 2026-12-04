@@ -11,7 +11,6 @@ import net.minecraft.entity.MoverType;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.init.Blocks;
-import net.minecraft.inventory.IInventory;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.nbt.NBTTagList;
@@ -45,7 +44,6 @@ import zmaster587.advancedRocketry.api.dimension.IDimensionProperties;
 import zmaster587.advancedRocketry.api.dimension.solar.StellarBody;
 import zmaster587.advancedRocketry.api.fuel.FuelRegistry;
 import zmaster587.advancedRocketry.api.fuel.FuelRegistry.FuelType;
-import zmaster587.advancedRocketry.api.satellite.SatelliteBase;
 import zmaster587.advancedRocketry.api.stations.ISpaceObject;
 import zmaster587.advancedRocketry.atmosphere.AtmosphereHandler;
 import zmaster587.advancedRocketry.block.BlockRegolith;
@@ -57,11 +55,9 @@ import zmaster587.advancedRocketry.inventory.IPlanetDefiner;
 import zmaster587.advancedRocketry.inventory.TextureResources;
 import zmaster587.advancedRocketry.inventory.modules.ModulePlanetSelector;
 import zmaster587.advancedRocketry.inventory.modules.ModuleStellarBackground;
-import zmaster587.advancedRocketry.item.ItemAsteroidChip;
 import zmaster587.advancedRocketry.item.ItemPackedStructure;
 import zmaster587.advancedRocketry.item.ItemPlanetIdentificationChip;
 import zmaster587.advancedRocketry.item.ItemStationChip;
-import zmaster587.advancedRocketry.network.PacketSatellite;
 import zmaster587.advancedRocketry.stations.SpaceStationObject;
 import zmaster587.advancedRocketry.stations.SpaceObjectManager;
 import zmaster587.advancedRocketry.tile.TileGuidanceComputer;
@@ -105,7 +101,6 @@ public class EntityRocket extends EntityRocketBase implements INetworkEntity, IM
 
 	protected long lastWorldTickTicked;
 
-	private SatelliteBase satellite;
 	protected int destinationDimId;
 	//Offset for buttons linking to the tileEntityGrid
 	private final int tilebuttonOffset = 3;
@@ -1267,41 +1262,14 @@ public class EntityRocket extends EntityRocketBase implements INetworkEntity, IM
 	}
 
 	/**
-	 * @return a list of satellites stores in this rocket
-	 */
-	public List<SatelliteBase> getSatellites() {	
-		List<SatelliteBase> satellites = new ArrayList<>();
-		for(TileSatelliteHatch tile : storage.getSatelliteHatches()) {
-			SatelliteBase satellite = tile.getSatellite();
-			if(satellite != null)
-				satellites.add(satellite);
-		}
-		return satellites;
-	}
-
-	/**
 	 * Called when the rocket reaches orbit
 	 */
 	public void onOrbitReached() {
 		super.onOrbitReached();
 
-		long targetSatellite;
-		if(storage.getGuidanceComputer() != null && (targetSatellite = storage.getGuidanceComputer().getTargetSatellite()) != -1) {
-			SatelliteBase sat = DimensionManager.getInstance().getSatellite(targetSatellite);
-			for(TileEntity tile : storage.getTileEntityList()) {
-				if(tile instanceof TileSatelliteHatch && ((IInventory)tile).getStackInSlot(0).isEmpty()) {
-					((IInventory)tile).setInventorySlotContents(0, sat.getItemStackFromSatellite());
-					DimensionManager.getInstance().getDimensionProperties(sat.getDimensionId()).removeSatellite(targetSatellite);
-					break;
-				}
-			}
-			this.motionY = -this.motionY;
-			setInOrbit(true);
-		}
-		else if(!stats.hasSeat()) {
+		if (!stats.hasSeat()) {
 			reachSpaceUnmanned();
-		}
-		else {
+		} else {
 			reachSpaceManned();
 		}
 	}
@@ -1319,40 +1287,7 @@ public class EntityRocket extends EntityRocketBase implements INetworkEntity, IM
 	}
 
 	private void reachSpaceUnmanned() {
-		TileGuidanceComputer computer = storage.getGuidanceComputer();
-		if(computer != null && computer.getStackInSlot(0).getItem() instanceof ItemAsteroidChip) {
-			//make it 30 minutes with one drill
-			float drillingPower = stats.getDrillingPower();
-
-			float asteroidDrillingMult = 1f;
-
-			ItemStack stack = storage.getGuidanceComputer().getStackInSlot(0);
-
-			Asteroid asteroid = ARConfiguration.getCurrentConfig().asteroidTypes.get(((ItemAsteroidChip)stack.getItem()).getType(stack));
-
-			if(asteroid != null) {
-				asteroidDrillingMult = asteroid.timeMultiplier;
-			}
-
-			MissionOreMining miningMission = new MissionOreMining((long)(asteroidDrillingMult*ARConfiguration.getCurrentConfig().asteroidMiningTimeMult*(drillingPower == 0f ? 36000 : 360/stats.getDrillingPower())), this, connectedInfrastructure);
-			DimensionProperties properties = DimensionManager.getEffectiveDimId(world, getPosition());
-
-			miningMission.setDimensionId(world);
-			properties.addSatellite(miningMission, world);
-
-			if(!world.isRemote)
-				PacketHandler.sendToAll(new PacketSatellite(miningMission));
-
-			for(IInfrastructure i : connectedInfrastructure) {
-				i.linkMission(miningMission);
-			}
-
-			this.setDead();
-			//TODO: Move tracking stations over to the mission handler
-		}
-		else {
-			unpackSatellites();
-		}
+		unpackSpaceStations();
 
 		destinationDimId = storage.getDestinationDimId(this.world.provider.getDimension(), (int)this.posX, (int)this.posZ);
 		if(destinationDimId == this.world.provider.getDimension()) {
@@ -1431,12 +1366,11 @@ public class EntityRocket extends EntityRocketBase implements INetworkEntity, IM
 			}
 
 			//this.setDead();
-			//TODO: satellite event?
 		}
 	}
 
 	private void reachSpaceManned() {
-		unpackSatellites();
+		unpackSpaceStations();
 		Vector3F<Float> destPos = new Vector3F<>(0f, 0f, 0f);
 
 		// Update space position
@@ -1545,44 +1479,21 @@ public class EntityRocket extends EntityRocketBase implements INetworkEntity, IM
 		}
 	}
 
-	private void unpackSatellites() {
-		List<TileSatelliteHatch> satelliteHatches = storage.getSatelliteHatches();
-
-		for(TileSatelliteHatch tile : satelliteHatches) {
-			SatelliteBase satellite = tile.getSatellite();
-			if(satellite == null) {
-				ItemStack stack = tile.getStackInSlot(0);
-				if(!stack.isEmpty() && stack.getItem() == AdvancedRocketryItems.itemSpaceStation) {
-					StorageChunk storage = ((ItemPackedStructure)stack.getItem()).getStructure(stack);
-					ISpaceObject spaceObject = SpaceObjectManager.getSpaceManager().getSpaceStation(ItemStationChip.getUUID(stack));
-
-					//in case of no NBT data or the like
-					if(spaceObject == null) {
-						tile.setInventorySlotContents(0, ItemStack.EMPTY);
-						continue;
-					}
-
-					SpaceObjectManager.getSpaceManager().moveStationToBody(spaceObject,
-							DimensionManager.getEffectiveDimId(this.world.provider.getDimension(), getPosition()).getId() );
-
-					//Vector3F<Integer> spawn = spaceObject.getSpawnLocation();
-
-					spaceObject.onModuleUnpack(storage);
-					tile.setInventorySlotContents(0, ItemStack.EMPTY);
-				}
-			}
-			else {
-				int destinationId = storage.getDestinationDimId(world.provider.getDimension(), (int)posX, (int)posZ);
-				DimensionProperties properties = DimensionManager.getEffectiveDimId(world, this.getPosition());
-				int world2;
-				if(destinationId == ARConfiguration.getCurrentConfig().spaceDimId || destinationId == Constants.INVALID_PLANET)
-					world2 = properties.getId();
-				else
-					world2 = destinationId;
-
-				properties.addSatellite(satellite, world2, world.isRemote);
+	private void unpackSpaceStations() {
+		for(TileSatelliteHatch tile : storage.getSatelliteHatches()) {
+			ItemStack stack = tile.getStackInSlot(0);
+			if(stack.isEmpty() || stack.getItem() != AdvancedRocketryItems.itemSpaceStation)
+				continue;
+			StorageChunk storage = ((ItemPackedStructure)stack.getItem()).getStructure(stack);
+			ISpaceObject spaceObject = SpaceObjectManager.getSpaceManager().getSpaceStation(ItemStationChip.getUUID(stack));
+			if(spaceObject == null) {
 				tile.setInventorySlotContents(0, ItemStack.EMPTY);
+				continue;
 			}
+			SpaceObjectManager.getSpaceManager().moveStationToBody(spaceObject,
+				DimensionManager.getEffectiveDimId(this.world.provider.getDimension(), getPosition()).getId() );
+			spaceObject.onModuleUnpack(storage);
+			tile.setInventorySlotContents(0, ItemStack.EMPTY);
 		}
 	}
 
@@ -1878,9 +1789,7 @@ public class EntityRocket extends EntityRocketBase implements INetworkEntity, IM
 
 		setInFlight(isInFlight = nbt.getBoolean("flight"));
 
-		readMissionPersistentNBT(nbt);
-		if(nbt.hasKey("data"))
-		{
+		if(nbt.hasKey("data")) {
 			if(storage == null) 
 				storage = new StorageChunk();
 
@@ -1902,18 +1811,10 @@ public class EntityRocket extends EntityRocketBase implements INetworkEntity, IM
 
 		lastDimensionFrom = nbt.getInteger("lastDimensionFrom");
 
-		// TODO: Fix spelling
-		//Satellite
-		if(nbt.hasKey("satallite")) {
-			NBTTagCompound satelliteNBT = nbt.getCompoundTag("satallite");
-			satellite = SatelliteRegistry.createFromNBT(satelliteNBT);
-		}
-
 		spacePosition.readFromNBT(nbt);
 	}
 
 	protected void writeNetworkableNBT(NBTTagCompound nbt) {
-		writeMissionPersistentNBT(nbt);
 		nbt.setBoolean("orbit", isInOrbit());
 		nbt.setBoolean("flight", isInFlight());
 		nbt.setBoolean("rcs_mode", rcs_mode);
@@ -1936,23 +1837,7 @@ public class EntityRocket extends EntityRocketBase implements INetworkEntity, IM
 
 		nbt.setInteger("destinationDimId", destinationDimId);
 
-		//Satellite
-		if(satellite != null) {
-			NBTTagCompound satelliteNBT = new NBTTagCompound();
-			satellite.writeToNBT(satelliteNBT);
-			satelliteNBT.setString("DataType",SatelliteRegistry.getKey(satellite.getClass()));
-
-			nbt.setTag("satallite", satelliteNBT);
-		}
 		spacePosition.writeToNBT(nbt);
-	}
-
-	public void writeMissionPersistentNBT(NBTTagCompound nbt) {
-
-	}
-
-	public void readMissionPersistentNBT(NBTTagCompound nbt) {
-
 	}
 
 	@Override

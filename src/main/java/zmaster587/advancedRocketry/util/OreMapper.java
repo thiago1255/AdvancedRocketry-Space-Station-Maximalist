@@ -16,11 +16,11 @@ public class OreMapper {
 	public static final int ZOOM_RADIUS = 7;
 	public static ArrayList<Integer> oreList = new ArrayList<>();
 
-	public boolean canBeginScan() {
+	public static boolean canBeginScan() {
 		return true; //battery.extractEnergy(1000, true) == 1000;
 	}
 
-	public int[][] scanChunk(World world, int offsetX, int offsetZ, int radius, int blocksPerPixel, @Nonnull ItemStack block, int zoomLevel) {
+	public static int[][] scanChunk(World world, int offsetX, int offsetZ, int radius, int blocksPerPixel, @Nonnull ItemStack block, int zoomLevel) {
 		blocksPerPixel = Math.max(blocksPerPixel, 1);
 		int[][] ret = new int[(radius*2)/blocksPerPixel][(radius*2)/blocksPerPixel];
 
@@ -83,7 +83,7 @@ public class OreMapper {
 	 * @param zoomLevel
 	 * @return array of ore vs other block values
 	 */
-	public int[][] scanChunk(World world, int offsetX, int offsetZ, int radius, int blocksPerPixel, int zoomLevel) {
+	public static int[][] scanChunk(World world, int offsetX, int offsetZ, int radius, int blocksPerPixel, int zoomLevel) {
 		blocksPerPixel = Math.max(blocksPerPixel, 1);
 		int[][] ret = new int[(radius*2)/blocksPerPixel][(radius*2)/blocksPerPixel];
 

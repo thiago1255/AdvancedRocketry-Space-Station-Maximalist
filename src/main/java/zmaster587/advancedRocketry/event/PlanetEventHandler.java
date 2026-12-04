@@ -282,10 +282,8 @@ public class PlanetEventHandler {
 		}
 	}*/
 
-	//Tick dimensions, needed for satellites, and GUIs
 	@SubscribeEvent
 	public void tick(TickEvent.ServerTickEvent event) {
-		//Tick satellites
 		if(event.phase == TickEvent.Phase.END) {
 			DimensionManager.getInstance().tickDimensions();
 			time++;

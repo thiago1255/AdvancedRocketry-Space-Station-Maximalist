@@ -25,7 +25,6 @@ import zmaster587.advancedRocketry.api.Constants;
 import zmaster587.advancedRocketry.api.dimension.IDimensionProperties;
 import zmaster587.advancedRocketry.api.dimension.solar.IGalaxy;
 import zmaster587.advancedRocketry.api.dimension.solar.StellarBody;
-import zmaster587.advancedRocketry.api.satellite.SatelliteBase;
 import zmaster587.advancedRocketry.api.stations.ISpaceObject;
 import zmaster587.advancedRocketry.dimension.DimensionProperties.AtmosphereTypes;
 import zmaster587.advancedRocketry.network.PacketDimInfo;
@@ -53,7 +52,6 @@ import static java.nio.file.StandardCopyOption.REPLACE_EXISTING;
 public class DimensionManager implements IGalaxy {
 	public static Logger logger = AdvancedRocketry.logger;
 	
-	//TODO: fix satellites not unloading on disconnect
 	private Random random;
 	private static DimensionManager instance = (DimensionManager) (AdvancedRocketryAPI.dimensionManager = new DimensionManager());
 	public static final String workingPath = "advRocketry";
@@ -76,7 +74,6 @@ public class DimensionManager implements IGalaxy {
 	private HashMap<Integer, StellarBody> starList;
 
 	public static final int GASGIANT_DIMID_OFFSET = 0x100; //Offset by 256
-	private static long nextSatelliteId;
 	public Set<Integer> knownPlanets;
 
 	//The default properties belonging to the overworld
@@ -136,39 +133,6 @@ public class DimensionManager implements IGalaxy {
 		return getRegisteredDimensions();
 	}
 
-	/**
-	 * Increments the nextAvalible satellite ID and returns one
-	 * @return next avalible id for satellites
-	 */
-	public long getNextSatelliteId() {
-		return nextSatelliteId++;
-	}
-
-	/**
-	 * @param satId long id of the satellite
-	 * @return a reference to the satellite object with the supplied ID
-	 */
-	public SatelliteBase getSatellite(long satId) {
-
-		//Hack to allow monitoring stations to properly reload after a server restart
-		//Because there should never be a tile in the world where no planets have been generated load file first
-		//Worst thing that can happen is there is no file and it gets genned later and the monitor does not reconnect
-		if(!hasBeenInitialized && FMLCommonHandler.instance().getSide().isServer()) {
-			zmaster587.advancedRocketry.dimension.DimensionManager.getInstance().loadDimensions(zmaster587.advancedRocketry.dimension.DimensionManager.workingPath);
-		}
-
-		SatelliteBase satellite = overworldProperties.getSatellite(satId);
-
-		if(satellite != null)
-			return satellite;
-
-		for(int i : DimensionManager.getInstance().getLoadedDimensions()) {
-			if( (satellite = DimensionManager.getInstance().getDimensionProperties(i).getSatellite(satId)) != null )
-				return satellite;
-		}
-		return null;
-	}
-
 	//TODO: fix naming system
 	/**
 	 * @param dimId id to register the planet with
@@ -179,17 +143,15 @@ public class DimensionManager implements IGalaxy {
 	}
 
 	/**
-	 * Called every tick to tick satellites
+	 * Called every tick to tick dimensions
 	 */
 	public void tickDimensions() {
-		//Tick satellites
 		for(int i : DimensionManager.getInstance().getLoadedDimensions()) {
 			DimensionManager.getInstance().getDimensionProperties(i).tick();
 		}
 	}
 
 	public void tickDimensionsClient() {
-		//Tick satellites
 		for(int i : DimensionManager.getInstance().getLoadedDimensions()) {
 			DimensionManager.getInstance().getDimensionProperties(i).updateOrbit();
 		}
@@ -570,7 +532,7 @@ public class DimensionManager implements IGalaxy {
 	}
 
 	/**
-	 * Saves all dimension data, satellites, and space stations to disk, SHOULD NOT BE CALLED OUTSIDE OF WORLDSAVEEVENT
+	 * Saves all dimension data and space stations to disk, SHOULD NOT BE CALLED OUTSIDE OF WORLDSAVEEVENT
 	 * @param filePath file path to which to save the data
 	 */
 	public void saveDimensions(String filePath) throws Exception {
@@ -592,9 +554,6 @@ public class DimensionManager implements IGalaxy {
 		}
 
 		nbt.setTag("starSystems", solarSystem);
-
-		//Save satelliteId
-		nbt.setLong("nextSatelliteId", nextSatelliteId);
 
 		//Save Overworld
 		for(Entry<Integer, DimensionProperties> dimSet : dimensionList.entrySet()) {
@@ -989,7 +948,6 @@ public class DimensionManager implements IGalaxy {
 					DimensionProperties loadedDim = (DimensionProperties)loadedPlanets.get(properties.getId());
 					if(loadedDim != null)
 					{
-						properties.copySatellites(loadedDim);
 						properties.copyTerraformedBiomes(loadedDim);
 					}
 				}
@@ -1092,8 +1050,6 @@ public class DimensionManager implements IGalaxy {
 		}
 
 		nbt.setTag("starSystems", solarSystem);
-
-		nextSatelliteId = nbt.getLong("nextSatelliteId");
 
 		NBTTagCompound dimListNbt = nbt.getCompoundTag("dimList");
 

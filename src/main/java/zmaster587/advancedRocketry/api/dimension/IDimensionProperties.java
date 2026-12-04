@@ -2,14 +2,11 @@ package zmaster587.advancedRocketry.api.dimension;
 
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.util.ResourceLocation;
-import net.minecraft.world.World;
 import zmaster587.advancedRocketry.api.IAtmosphere;
 import zmaster587.advancedRocketry.api.dimension.solar.StellarBody;
-import zmaster587.advancedRocketry.api.satellite.SatelliteBase;
 import zmaster587.advancedRocketry.dimension.DimensionProperties;
 import zmaster587.advancedRocketry.util.SpacePosition;
 
-import java.util.Collection;
 import java.util.Set;
 
 public interface IDimensionProperties {
@@ -113,34 +110,6 @@ public interface IDimensionProperties {
 	 * gets the gravity multiplier of the object
 	 */
 	float getGravitationalMultiplier();
-	
-	/**
-	 * Adds a satellite to this DIM
-	 * @param satellite satellite to add
-	 * @param world world to add the satellite to
-	 */
-	void addSatellite(SatelliteBase satellite, World world);
-	void addSatellite(SatelliteBase satellte);
-	
-	/**
-	 * Returns the satellite with that ID
-	 * @param lng satellite ID
-	 * @return
-	 */
-	SatelliteBase getSatellite(long lng);
-
-	/**
-	 * Returns all of a dimension's satellites
-	 * @return a Collection containing all of a dimension's satellites
-	 */
-	Collection<SatelliteBase> getAllSatellites();
-	
-	/**
-	 * Removes the satellite from orbit around this world
-	 * @param id ID # for this satellite
-	 * @return reference to the satellite object
-	 */
-	SatelliteBase removeSatellite(long id);
 
 	void writeToNBT(NBTTagCompound nbt);
 

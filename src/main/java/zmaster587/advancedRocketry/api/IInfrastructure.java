@@ -1,7 +1,5 @@
 package zmaster587.advancedRocketry.api;
 
-
-
 /**
  * Implemented by a class if it can be linked to a rocket by a linking tool
  */
@@ -24,19 +22,6 @@ public interface IInfrastructure {
 	 * @return true if the infrastructure should be allowed to link
 	 */
 	boolean linkRocket(EntityRocketBase rocket);
-	
-	/**
-	 * Called when a mission attempts to link to the block
-	 * @param mission
-	 * @return
-	 */
-	boolean linkMission(IMission mission);
-	
-	/**
-	 * Called when mission is to be unlinked from the tile
-	 * @return
-	 */
-	void unlinkMission();
 	
 	/**
 	 * @return maximum link distance in block for the tile

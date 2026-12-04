@@ -455,15 +455,12 @@ public class ARConfiguration {
 		arConfig.fuelPointsPerDilithium = config.get(STATION, "pointsPerDilithium", 500, "How many units of fuel should each Dilithium Crystal give to warp ships", 1, 1000).getInt();
 		arConfig.travelTimeMultiplier = (float)config.get(STATION, "warpTravelTime", 1f, "Multiplier for warp travel time").getDouble();
 
-		//Missions
-		arConfig.asteroidMiningTimeMult = config.get(MISSION, "miningMissionTmeMultiplier", 1.0, "Multiplier changing how long a mining mission takes").getDouble();
-		arConfig.gasCollectionMult = config.get(MISSION, "gasMissionMultiplier", 1.0, "Multiplier for the amount of time gas collection missions take").getDouble();
+		//Gases
 		harvestableGasses = config.getStringList("harvestableGasses", MISSION, new String[] {}, "list of fluid names that can be harvested as Gas from any gas giant");
 		spawnableGasses = config.getStringList("spawnableGasses", MISSION, new String[] {"hydrogen;125;1600;1.0", "helium;125;1600;0.9", "helium3;175;1600;0.2", "oxygen;0;124;1.0", "nitrogen;0;124;1.0", "ammonia;0;124;0.75", "methane;0;124;0.25"}, "list of fluid names that can be spawned as a gas giant. Format is fluid;minGravity;maxGravity;chance");
 
 		//Energy Production
 		arConfig.solarGeneratorMult = config.get(ENERGY, "solarGeneratorMultiplier", 1, "Amount of power per tick the solar generator should produce").getInt();
-		arConfig.microwaveRecieverMulitplier = (float)config.get(ENERGY, "MicrowaveRecieverMultiplier", 1f, "Multiplier for the amount of energy produced by the microwave reciever").getDouble();
 		arConfig.defaultItemTimeBlackHole = config.get(ENERGY, "defaultBurnTime", 500, "List of blocks and the amount of ticks they can power the black hole generator format: 'modname:block:meta;number_of_ticks'").getInt();
 		arConfig.blackHolePowerMultiplier = config.get(ENERGY, "blackHoleGeneratorMultiplier", 1, "Multiplier for the amount of power per tick the black hole generator should produce").getInt();
 		blackHoleGeneratorTiming = config.get(ENERGY, "blackHoleTimings", new String[] {"minecraft:stone;1", "minecraft:dirt;1", "minecraft:netherrack;1", "minecraft:cobblestone;1"}, "List of blocks and the amount of ticks they can power the black hole generator format: 'modname:block:meta;number_of_ticks'").getStringList();
@@ -991,9 +988,6 @@ public class ARConfiguration {
 	public boolean enableTerraforming;
 
 	@ConfigProperty
-	public double gasCollectionMult;
-
-	@ConfigProperty
 	public int terraformingBlockSpeed;
 
 	@ConfigProperty
@@ -1003,13 +997,7 @@ public class ARConfiguration {
 	public boolean terraformRequiresFluid;
 
 	@ConfigProperty
-	public float microwaveRecieverMulitplier;
-
-	@ConfigProperty
 	public boolean blackListAllVanillaBiomes;
-
-	@ConfigProperty
-	public double asteroidMiningTimeMult;
 
 	@ConfigProperty
 	public boolean canPlayerRespawnInSpace;

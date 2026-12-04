@@ -13,11 +13,8 @@ import net.minecraft.world.World;
 import net.minecraftforge.fml.relauncher.Side;
 import zmaster587.advancedRocketry.api.*;
 import zmaster587.advancedRocketry.api.fuel.FuelRegistry;
-import zmaster587.advancedRocketry.api.satellite.SatelliteBase;
-import zmaster587.advancedRocketry.dimension.DimensionManager;
 import zmaster587.advancedRocketry.entity.EntityRocket;
 import zmaster587.advancedRocketry.inventory.TextureResources;
-import zmaster587.libVulpes.LibVulpes;
 import zmaster587.libVulpes.client.util.IndicatorBarImage;
 import zmaster587.libVulpes.client.util.ProgressBarImage;
 import zmaster587.libVulpes.interfaces.ILinkableTile;
@@ -37,8 +34,6 @@ import java.util.List;
 public class TileRocketMonitoringStation extends TileEntity  implements IModularInventory, ITickable, IAdjBlockUpdate, IInfrastructure, ILinkableTile, INetworkMachine, IButtonInventory, IProgressBar, IComparatorOverride {
 
 	EntityRocketBase linkedRocket;
-	IMission mission;
-	ModuleText missionText;
 	RedstoneState state;
 	ModuleRedstoneOutputButton redstoneControl;
 
@@ -47,8 +42,6 @@ public class TileRocketMonitoringStation extends TileEntity  implements IModular
 	int fuelLevel, maxFuelLevel;
 
 	public TileRocketMonitoringStation() {
-		mission = null;
-		missionText = new ModuleText(20, 90, LibVulpes.proxy.getLocalizedString("msg.monitoringStation.missionProgressNA"), 0x2b2b2b);
 		redstoneControl = new ModuleRedstoneOutputButton(174, 4, -1, "", this);
 		state = RedstoneState.ON;
 	}
@@ -60,10 +53,6 @@ public class TileRocketMonitoringStation extends TileEntity  implements IModular
 		if(linkedRocket != null) {
 			linkedRocket.unlinkInfrastructure(this);
 			unlinkRocket();
-		}
-		if(mission != null) {
-			mission.unlinkInfrastructure(this);
-			unlinkMission();
 		}
 	}
 	
@@ -109,10 +98,6 @@ public class TileRocketMonitoringStation extends TileEntity  implements IModular
 			linkedRocket.unlinkInfrastructure(this);
 			unlinkRocket();
 		}
-		if(mission != null) {
-			mission.unlinkInfrastructure(this);
-			unlinkMission();
-		}
 
 		if(player.world.isRemote)
 			Minecraft.getMinecraft().ingameGUI.getChatGUI().printChatMessage(new TextComponentTranslation("%s %s", new TextComponentTranslation("msg.monitoringStation.link"), ": " + getPos().getX() + " " + getPos().getY() + " " + getPos().getZ()));
@@ -153,68 +138,30 @@ public class TileRocketMonitoringStation extends TileEntity  implements IModular
 		
 		state = RedstoneState.values()[nbt.getByte("redstoneState")];
 		redstoneControl.setRedstoneState(state);
-
-
-		if(nbt.hasKey("missionID")) {
-			long id = nbt.getLong("missionID");
-			int dimid = nbt.getInteger("missionDimId");
-
-			SatelliteBase sat = DimensionManager.getInstance().getSatellite(id);
-
-			if(sat instanceof IMission)
-				mission = (IMission)sat;
-		}
 	}
 
 	@Override
 	public NBTTagCompound writeToNBT(NBTTagCompound nbt) {
 		super.writeToNBT(nbt);
 		nbt.setByte("redstoneState", (byte) state.ordinal());
-		if(mission != null) {
-			nbt.setLong("missionID", mission.getMissionId());
-			nbt.setInteger("missionDimId", mission.getOriginatingDimension());
-		}
 		return nbt;
 	}
 
 	@Override
 	public void writeDataToNetwork(ByteBuf out, byte id) {
-		if(id == 1)
-			out.writeLong(mission == null ? -1 : mission.getMissionId());
-		else if(id == 2)
+		if(id == 2)
 			out.writeByte(state.ordinal());
 	}
 
 	@Override
-	public void readDataFromNetwork(ByteBuf in, byte packetId,
-			NBTTagCompound nbt) {
-		if(packetId == 1) {
-			nbt.setLong("id", in.readLong());
-		}
-		else if(packetId == 2) {
+	public void readDataFromNetwork(ByteBuf in, byte packetId, NBTTagCompound nbt) {
+		if(packetId == 2)
 			nbt.setByte("state", in.readByte());
-		}
 	}
 
 	@Override
-	public void useNetworkData(EntityPlayer player, Side side, byte id,
-			NBTTagCompound nbt) {
-		if(id == 1) {
-			long idNum = nbt.getLong("id");
-			if(idNum == -1) {
-				mission = null;
-				setMissionText();
-			}
-			else {
-				SatelliteBase base = DimensionManager.getInstance().getSatellite(idNum);
-
-				if(base instanceof IMission) {
-					mission = (IMission)base;
-					setMissionText();
-				}
-			}
-		}
-		else if(id == 2) {
+	public void useNetworkData(EntityPlayer player, Side side, byte id, NBTTagCompound nbt) {
+		if(id == 2) {
 			state = RedstoneState.values()[nbt.getByte("state")];
 			redstoneControl.setRedstoneState(state);
 		}
@@ -235,33 +182,10 @@ public class TileRocketMonitoringStation extends TileEntity  implements IModular
 		modules.add(new ModuleProgress(142, 14, 2, new ProgressBarImage(2, 173, 12, 71, 17, 6, 3, 69, 1, 1, EnumFacing.UP, TextureResources.rocketHud), this));
 
 		modules.add(redstoneControl);
-		setMissionText();
-
-		modules.add(missionText);
-		modules.add(new ModuleProgress(30, 110, 3, TextureResources.progressToMission, this));
-		modules.add(new ModuleProgress(30, 120, 4, TextureResources.workMission, this));
-		modules.add(new ModuleProgress(30, 130, 5, TextureResources.progressFromMission, this));
-
-		if(!world.isRemote) {
-			PacketHandler.sendToPlayer(new PacketMachine(this, (byte)1), player);
-		}
 
 		return modules;
 	}
 
-	private void setMissionText() {
-		if(mission != null) {
-			int time = mission.getTimeRemainingInSeconds();
-			int seconds = time % 60;
-			int minutes = (time/60) % 60;
-			int hours = time/3600;
-			
-			missionText.setText(((SatelliteBase)mission).getName() + LibVulpes.proxy.getLocalizedString("msg.monitoringStation.progress") + String.format("\n%02dhr:%02dm:%02ds", hours, minutes, seconds));
-		}
-		else
-			missionText.setText(LibVulpes.proxy.getLocalizedString("msg.monitoringStation.missionProgressNA"));
-	}
-	
 	@Override
 	public void onInventoryButtonPressed(int buttonId) {
 		if(buttonId != -1)
@@ -282,26 +206,7 @@ public class TileRocketMonitoringStation extends TileEntity  implements IModular
 		if(id == 1) {
 			return Math.max(Math.min(0.5f + (getProgress(id)/(float)getTotalProgress(id)), 1), 0f);
 		}
-		else if(id == 3) {
-			if(mission == null)
-				return 0f;
-			return (float) Math.min(3f*mission.getProgress(this.world), 1f);
-		}
-		else if(id == 4) {
-			if(mission == null)
-				return 0f;
-			return (float) Math.min(Math.max( 3f*(mission.getProgress(this.world) - 0.333f), 0f), 1f);
-		}
-		else if(id == 5) {
-			if(mission == null)
-				return 0f;
-			return (float) Math.min(Math.max( 3f*(mission.getProgress(this.world) - 0.666f), 0f), 1f);
-		}
-		
-		//keep text updated
-		if(world.isRemote && mission != null)
-			setMissionText();
-		
+
 		return Math.min(getProgress(id)/(float)getTotalProgress(id), 1.0f);
 	}
 
@@ -319,9 +224,7 @@ public class TileRocketMonitoringStation extends TileEntity  implements IModular
 	public int getProgress(int id) {
 		//Try to keep client synced with server, this also allows us to put the monitor on a different world altogether
 		if(world.isRemote)
-			if(mission != null && id == 0)
-				return getTotalProgress(id);
-			else if(id == 0)
+			if(id == 0)
 				return rocketHeight;
 			else if(id == 1)
 				return velocity;
@@ -366,20 +269,6 @@ public class TileRocketMonitoringStation extends TileEntity  implements IModular
 	@Override
 	public boolean canInteractWithContainer(EntityPlayer entity) {
 		return true;
-	}
-
-	@Override
-	public boolean linkMission(IMission mission) {
-		this.mission = mission;
-		PacketHandler.sendToNearby(new PacketMachine(this, (byte)1), world.provider.getDimension(), getPos(), 16);
-		return true;
-	}
-
-	@Override
-	public void unlinkMission() {
-		mission = null;
-		setMissionText();
-		PacketHandler.sendToNearby(new PacketMachine(this, (byte)1), world.provider.getDimension(), getPos(), 16);
 	}
 
 	@Override

@@ -23,15 +23,12 @@ import zmaster587.advancedRocketry.api.AdvancedRocketryBiomes;
 import zmaster587.advancedRocketry.api.ARConfiguration;
 import zmaster587.advancedRocketry.api.Constants;
 import zmaster587.advancedRocketry.api.IAtmosphere;
-import zmaster587.advancedRocketry.api.SatelliteRegistry;
 import zmaster587.advancedRocketry.api.atmosphere.AtmosphereRegister;
 import zmaster587.advancedRocketry.api.dimension.IDimensionProperties;
 import zmaster587.advancedRocketry.api.dimension.solar.StellarBody;
-import zmaster587.advancedRocketry.api.satellite.SatelliteBase;
 import zmaster587.advancedRocketry.atmosphere.AtmosphereType;
 import zmaster587.advancedRocketry.inventory.TextureResources;
 import zmaster587.advancedRocketry.network.PacketDimInfo;
-import zmaster587.advancedRocketry.network.PacketSatellite;
 import zmaster587.advancedRocketry.stations.SpaceObjectManager;
 import zmaster587.advancedRocketry.util.AstronomicalBodyHelper;
 import zmaster587.advancedRocketry.util.OreGenProperties;
@@ -45,7 +42,6 @@ import zmaster587.libVulpes.util.VulpineMath;
 import zmaster587.libVulpes.util.ZUtils;
 
 import java.util.*;
-import java.util.Map.Entry;
 
 public class DimensionProperties implements Cloneable, IDimensionProperties {
 
@@ -277,11 +273,7 @@ public class DimensionProperties implements Cloneable, IDimensionProperties {
 	private float craterFrequencyMultiplier;
 	private float volcanoFrequencyMultiplier;
 	private float geodeFrequencyMultiplier;
-	
 
-	//Satellites
-	private HashMap<Long,SatelliteBase> satellites;
-	private HashMap<Long,SatelliteBase> tickingSatellites;
 	private List<Fluid> harvestableAtmosphere;
 	private List<SpawnListEntryNBT> spawnableEntities;
 	private HashSet<HashedBlockPosition> beaconLocations;
@@ -310,9 +302,7 @@ public class DimensionProperties implements Cloneable, IDimensionProperties {
 		allowedBiomes = new LinkedList<>();
 		terraformedBiomes = new LinkedList<>();
 		craterBiomeWeights = new LinkedList<>();
-		satellites = new HashMap<>();
 		requiredArtifacts = new LinkedList<>();
-		tickingSatellites = new HashMap<>();
 		isNativeDimension = true;
 		skyRenderOverride = false;
 		hasOxygen = true;
@@ -331,7 +321,7 @@ public class DimensionProperties implements Cloneable, IDimensionProperties {
 		volcanoFrequencyMultiplier = 1f;
 		geodeFrequencyMultiplier = 1f;
 		canDecorate = true;
-		
+
 		customIcon = "";
 		harvestableAtmosphere = new LinkedList<>();
 		spawnableEntities = new LinkedList<>();
@@ -348,10 +338,6 @@ public class DimensionProperties implements Cloneable, IDimensionProperties {
 	public DimensionProperties(int id, boolean shouldRegister) {
 		this(id);
 		isStation = !shouldRegister;
-	}
-	
-	public void copySatellites(DimensionProperties props) {
-		this.satellites = props.satellites;
 	}
 	
 	public void copyTerraformedBiomes(DimensionProperties props) {
@@ -916,115 +902,11 @@ public class DimensionProperties implements Cloneable, IDimensionProperties {
 		childPlanets.remove(id);
 	}
 
-	//Satellites --------------------------------------------------------
-	/**
-	 * Adds a satellite to this DIM
-	 * @param satellite satellite to add
-	 * @param world world to add the satellite to
-	 */
-	public void addSatellite(SatelliteBase satellite, World world) {
-		//Prevent dupes
-		if(satellites.containsKey(satellite.getId())) {
-			satellites.remove(satellite.getId());
-			tickingSatellites.remove(satellite.getId());
-		}
-
-		satellites.put(satellite.getId(), satellite);
-		satellite.setDimensionId(world);
-
-
-		if(satellite.canTick())
-			tickingSatellites.put(satellite.getId(),satellite);
-
-		if(!world.isRemote)
-			PacketHandler.sendToAll(new PacketSatellite(satellite));
-	}
-	
-	/**
-	 * Adds a satellite to this DIM
-	 * @param satellite satellite to add
-	 * @param world world to add the satellite to
-	 */
-	public void addSatellite(SatelliteBase satellite, int world, boolean isRemote) {
-		//Prevent dupes
-		if(satellites.containsKey(satellite.getId())) {
-			satellites.remove(satellite.getId());
-			tickingSatellites.remove(satellite.getId());
-		}
-
-		satellites.put(satellite.getId(), satellite);
-		satellite.setDimensionId(world);
-
-
-		if(satellite.canTick())
-			tickingSatellites.put(satellite.getId(),satellite);
-
-		if(!isRemote)
-			PacketHandler.sendToAll(new PacketSatellite(satellite));
-	}
-
-	/**
-	 * Really only meant to be used on the client when receiving a packet
-	 * @param satellite the satellite to add to orbit
-	 */
-	public void addSatellite(SatelliteBase satellite) {
-		if(satellites.containsKey(satellite.getId())) {
-			satellites.remove(satellite.getId());
-			tickingSatellites.remove(satellite.getId());
-		}
-		satellites.put(satellite.getId(), satellite);
-
-		if(satellite.canTick()) //TODO: check for dupes
-			tickingSatellites.put(satellite.getId(), satellite);
-	}
-
-	/**
-	 * Removes the satellite from orbit around this world
-	 * @param satelliteId ID # for this satellite
-	 * @return reference to the satellite object
-	 */
-	public SatelliteBase removeSatellite(long satelliteId) {
-		SatelliteBase satellite = satellites.remove(satelliteId);
-
-		if(satellite != null && satellite.canTick() && tickingSatellites.containsKey(satelliteId))
-			tickingSatellites.get(satelliteId).setDead();
-
-		return satellite;
-	}
-
-	/**
-	 * @param id ID # for this satellite
-	 * @return a reference to the satelliteBase object given this ID
-	 */
-	public SatelliteBase getSatellite(long id) {
-		return satellites.get(id);
-	}
-
-	/**
-	 * Returns all of a dimension's satellites
-	 * @return a Collection containing all of a dimension's satellites
-	 */
-	public Collection<SatelliteBase> getAllSatellites() {
-		return this.satellites.values();
-	}
-
 	//TODO: multithreading
 	/**
-	 * Tick satellites as needed
+	 * Tick this dimension
 	 */
 	public void tick() {
-
-		Iterator<SatelliteBase> iterator = tickingSatellites.values().iterator();
-
-		while(iterator.hasNext()) {
-			SatelliteBase satellite = iterator.next();
-			satellite.tickEntity();
-
-			if(satellite.isDead()) {
-				iterator.remove();
-				satellites.remove(satellite.getId());
-			}
-		}
 		updateOrbit();
 	}
 
@@ -1369,39 +1251,8 @@ public class DimensionProperties implements Cloneable, IDimensionProperties {
 
 			terraformedBiomes.addAll(getBiomesEntries(biomesList));
 		}
-		
-		//Satellites
-
-		if(nbt.hasKey("satallites")) {
-			NBTTagCompound allSatelliteNBT = nbt.getCompoundTag("satallites");
-
-			for(String keyObject : allSatelliteNBT.getKeySet()) {
-				Long longKey = Long.parseLong(keyObject);
-
-				NBTTagCompound satelliteNBT = allSatelliteNBT.getCompoundTag(keyObject);
-
-				if(satellites.containsKey(longKey)){
-					satellites.get(longKey).readFromNBT(satelliteNBT);
-				} 
-				else {
-					//Check for NBT errors
-					try {
-						SatelliteBase satellite = SatelliteRegistry.createFromNBT(satelliteNBT);
-
-						satellites.put(longKey, satellite);
-
-						if(satellite.canTick()) {
-							tickingSatellites.put(satellite.getId(), satellite);
-						}
-
-					} catch (NullPointerException e) {
-						AdvancedRocketry.logger.warn("Satellite with bad NBT detected, Removing");
-					}
-				}
-			}
-		}
 	}
-	
+
 	public void readFromNBT(NBTTagCompound nbt) {
 		NBTTagList list;
 
@@ -1625,21 +1476,8 @@ public class DimensionProperties implements Cloneable, IDimensionProperties {
 			}
 			nbt.setIntArray("biomesTerra", biomeId);
 		}
-		
-		//Satellites
-
-		if(!satellites.isEmpty()) {
-			NBTTagCompound allSatelliteNBT = new NBTTagCompound();
-			for(Entry<Long, SatelliteBase> entry : satellites.entrySet()) {
-				NBTTagCompound satelliteNBT = new NBTTagCompound();
-
-				entry.getValue().writeToNBT(satelliteNBT);
-				allSatelliteNBT.setTag(entry.getKey().toString(), satelliteNBT);
-			}
-			nbt.setTag("satallites", allSatelliteNBT);
-		}
 	}
-	
+
 	public void writeToNBT(NBTTagCompound nbt) {
 		NBTTagList list;
 

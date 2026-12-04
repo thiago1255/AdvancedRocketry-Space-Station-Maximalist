@@ -34,7 +34,6 @@ import net.minecraftforge.items.CapabilityItemHandler;
 import zmaster587.advancedRocketry.AdvancedRocketry;
 import zmaster587.advancedRocketry.api.Constants;
 import zmaster587.advancedRocketry.api.EntityRocketBase;
-import zmaster587.advancedRocketry.api.satellite.SatelliteBase;
 import zmaster587.advancedRocketry.api.stations.IStorageChunk;
 import zmaster587.advancedRocketry.tile.TileGuidanceComputer;
 import zmaster587.advancedRocketry.tile.hatch.TileSatelliteHatch;
@@ -644,25 +643,6 @@ public class StorageChunk implements IBlockAccess, IStorageChunk {
 		}
 
 		return satelliteHatches;
-	}
-
-	@Deprecated
-	public List<SatelliteBase> getSatellites() {
-		LinkedList<SatelliteBase> satellites = new LinkedList<>();
-		LinkedList<TileSatelliteHatch> satelliteHatches = new LinkedList<>();
-		for (TileEntity tile : getTileEntityList()) {
-			if (tile instanceof TileSatelliteHatch) {
-				satelliteHatches.add((TileSatelliteHatch) tile);
-			}
-		}
-
-
-		for(TileSatelliteHatch tile : satelliteHatches) {
-			SatelliteBase satellite = tile.getSatellite();
-			if(satellite != null)
-				satellites.add(satellite);
-		}
-		return satellites;
 	}
 
 	public TileGuidanceComputer getGuidanceComputer() {

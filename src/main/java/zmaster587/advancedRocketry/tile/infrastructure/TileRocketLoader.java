@@ -20,7 +20,6 @@ import net.minecraftforge.items.IItemHandler;
 import zmaster587.advancedRocketry.api.AdvancedRocketryBlocks;
 import zmaster587.advancedRocketry.api.EntityRocketBase;
 import zmaster587.advancedRocketry.api.IInfrastructure;
-import zmaster587.advancedRocketry.api.IMission;
 import zmaster587.advancedRocketry.block.multiblock.BlockARHatch;
 import zmaster587.advancedRocketry.entity.EntityRocket;
 import zmaster587.advancedRocketry.tile.TileGuidanceComputer;
@@ -282,16 +281,6 @@ public class TileRocketLoader extends TileInventoryHatch implements IInfrastruct
 	@Override
 	public boolean canUpdate() {
 		return true;
-	}
-
-	@Override
-	public boolean linkMission(IMission mission) {
-		return false;
-	}
-
-	@Override
-	public void unlinkMission() {
-
 	}
 
 	@Override

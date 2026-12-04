@@ -14,7 +14,7 @@ public class AdvancedRocketryItems {
 
 	//TODO: fix
 	public static final ArmorMaterial spaceSuit = EnumHelper.addArmorMaterial("spaceSuit", "", ArmorMaterial.DIAMOND.getDurability(EntityEquipmentSlot.CHEST), new int[] {1,1,1,1}, 0, new SoundEvent(new ResourceLocation("")), 0);
-	
+
 	public static Item itemWafer;
 	public static Item itemCircuitPlate;
 	public static Item itemIC;
@@ -23,8 +23,7 @@ public class AdvancedRocketryItems {
 	public static Item itemOreScanner;
 	public static Item itemQuartzCrucible;
 	public static Item itemDataUnit;
-	public static Item itemSatellite;
-	public static Item itemSatelliteIdChip;
+	public static Item itemLocationChip;
 	public static Item itemPlanetIdChip;
 	public static Item itemMisc;
 	public static Item itemSawBlade;
@@ -44,7 +43,6 @@ public class AdvancedRocketryItems {
 	public static Item itemPressureTank;
 	public static Item itemUpgrade;
 	public static Item itemAtmAnalyser;
-	public static Item itemBiomeChanger;
 	public static Item itemBasicLaserGun;
 	public static Item itemSpaceElevatorChip;
 	public static Item itemBeaconFinder;

@@ -28,7 +28,7 @@ public class AdvancedRocketryBlocks {
 	public static Block blockBipropellantFuelTank;
 	public static Block blockOxidizerFuelTank;
 	public static Block blockFuelingStation;
-	public static Block blockMonitoringStation, blockSatelliteBuilder, blockSatelliteControlCenter;
+	public static Block blockMonitoringStation;
 	public static Block blockNuclearFuelTank;
 	public static Block blockMoonTurf, blockHotTurf;
 	public static Block blockNuclearCore;
@@ -66,13 +66,10 @@ public class AdvancedRocketryBlocks {
 	public static Block blockDrill;
 	public static Block blockFluidPipe;
 	public static Block blockDataPipe;
-	public static Block blockMicrowaveReciever;
 	public static Block blockSolarPanel;
 	public static Block blockSuitWorkStation;
 	public static Block blockLoader;
 	public static Block blockBiomeScanner;
-	public static Block blockAtmosphereTerraformer;
-	public static Block blockDeployableRocketBuilder;
 	public static Block blockPressureTank;
 	public static Block blockIntake;
 	public static Block blockNitrogenFluid;

@@ -1,7 +1,6 @@
 package zmaster587.advancedRocketry.api.dimension.solar;
 
 import zmaster587.advancedRocketry.api.dimension.IDimensionProperties;
-import zmaster587.advancedRocketry.api.satellite.SatelliteBase;
 
 import java.util.Collection;
 
@@ -12,12 +11,6 @@ public interface IGalaxy {
 	 * @return an Integer array of dimensions registered with this DimensionManager
 	 */
 	Integer[] getRegisteredDimensions();
-	
-	/**
-	 * @param satId long id of the satellite
-	 * @return a reference to the satellite object with the supplied ID
-	 */
-	SatelliteBase getSatellite(long satId);
 	
 	/**
 	 * @param dimId dimension id to check

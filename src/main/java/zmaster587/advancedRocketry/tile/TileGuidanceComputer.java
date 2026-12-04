@@ -10,13 +10,9 @@ import net.minecraftforge.common.util.Constants.NBT;
 import zmaster587.advancedRocketry.api.ARConfiguration;
 import zmaster587.advancedRocketry.api.AdvancedRocketryBlocks;
 import zmaster587.advancedRocketry.api.Constants;
-import zmaster587.advancedRocketry.api.SatelliteRegistry;
-import zmaster587.advancedRocketry.api.satellite.SatelliteBase;
 import zmaster587.advancedRocketry.api.stations.ISpaceObject;
-import zmaster587.advancedRocketry.dimension.DimensionManager;
 import zmaster587.advancedRocketry.item.ItemAsteroidChip;
 import zmaster587.advancedRocketry.item.ItemPlanetIdentificationChip;
-import zmaster587.advancedRocketry.item.ItemSatelliteIdentificationChip;
 import zmaster587.advancedRocketry.item.ItemStationChip;
 import zmaster587.advancedRocketry.item.ItemStationChip.LandingLocation;
 import zmaster587.advancedRocketry.stations.SpaceObjectManager;
@@ -68,7 +64,6 @@ public class TileGuidanceComputer extends TileInventoryHatch implements IModular
 				(item instanceof ItemPlanetIdentificationChip ||
 				item instanceof ItemStationChip ||
 				item instanceof ItemAsteroidChip ||
-				item instanceof ItemSatelliteIdentificationChip ||
 				item == LibVulpesItems.itemLinker);
 	}
 
@@ -96,14 +91,6 @@ public class TileGuidanceComputer extends TileInventoryHatch implements IModular
 		return ((SpaceStationObject)spaceObject).getPadAtLocation(myLoc);
 	}
 
-	public long getTargetSatellite() {
-		ItemStack stack = getStackInSlot(0);
-		if(!stack.isEmpty() && stack.getItem() instanceof ItemSatelliteIdentificationChip) {
-			return SatelliteRegistry.getSatelliteId(stack);
-		}
-		return -1;
-	}
-	
 	/**
 	 * Gets the dimension to travel to if applicable
 	 * @return The dimension to travel to or Constants.INVALID_PLANET if not valid
@@ -137,15 +124,6 @@ public class TileGuidanceComputer extends TileInventoryHatch implements IModular
 				landingPos = new Vector3F<>((float) pos.getX(), (float) pos.getY(), (float) pos.getZ());
 				return currentDimension;
 			}
-			else if(itemType instanceof ItemSatelliteIdentificationChip) {
-				long satelliteId = getTargetSatellite();
-				if(satelliteId != -1) {
-					SatelliteBase sat = DimensionManager.getInstance().getSatellite(satelliteId);
-					
-					if(sat != null)
-						return sat.getDimensionId();
-				}
-			} 
 			else if (stack.getItem() == LibVulpesItems.itemLinker && ItemLinker.getDimId(stack) != Constants.INVALID_PLANET)
 			{
 				//Use the destination the Linker in the Guidance computer directs.
@@ -193,10 +171,6 @@ public class TileGuidanceComputer extends TileInventoryHatch implements IModular
 				//Caution Side-Effect dependency: landingPos from getDim.				
 				return landingPos;
 			}
-			else if(itemType instanceof ItemSatelliteIdentificationChip) {
-				//You can't actually go to the satellites.
-				return null;
-			} 
 			else if (stack.getItem() == LibVulpesItems.itemLinker && ItemLinker.getDimId(stack) != Constants.INVALID_PLANET)
 			{
 				//Use the destination the Linker in the Guidance computer directs.
