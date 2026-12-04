@@ -116,7 +116,6 @@ public class StatsRocket {
 	public String getFuelFluid() {return fuelFluid;}
 	public String getOxidizerFluid() {return oxidizerFluid;}
 	public String getWorkingFluid() {return workingFluid;}
-	public void setDrillingPower(float power) {drillingPower = power;}
 	public float getAcceleration(float gravitationalMultiplier) { return (getThrust() - (weight * ((ARConfiguration.getCurrentConfig().gravityAffectsFuel) ? gravitationalMultiplier : 1)))/10000f; }
 	public List<Vector3F<Float>> getEngineLocations() { return engineLoc; }
 	public boolean isNuclear() {return fuelBaseRateNuclearWorkingFluid > 0;}
@@ -479,7 +478,6 @@ public class StatsRocket {
 		weight = 0;
 		fuelFluid = "null";
 		oxidizerFluid = "null";
-		drillingPower = 0f;
 
 		for(FuelType type : FuelType.values()) {
 			setFuelAmount(type, 0);
