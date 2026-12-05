@@ -9,7 +9,7 @@ import zmaster587.advancedRocketry.util.EnergyGate;
 import zmaster587.libVulpes.tile.TileInventoriedRFConsumerTank;
 
 @Optional.Interface(iface="ic2.api.energy.tile.IEnergySink", modid="ic2")
-public abstract class TileARInventoriedConsumerTank extends TTileInventoriedRFConsumerTank implements IEnergySink {
+public abstract class TileARInventoriedConsumerTank extends TileInventoriedRFConsumerTank implements IEnergySink {
 	protected TileARInventoriedConsumerTank(int energy, int invSize, int tankSize) {
 		super(energy, invSize, tankSize);
 	}
