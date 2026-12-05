@@ -130,6 +130,7 @@ tile.basalt.name=Basalt
 tile.landingfloat.name=Landing Float
 tile.solararray.name=Solar Array
 tile.solararraypanel.name=Solar Array Panel
+tile.IC2OutputPlug.name=IC2 Output Plug
 
 item.lens.0.name=Basic Lens
 item.wafer.0.name=Silicon Wafer

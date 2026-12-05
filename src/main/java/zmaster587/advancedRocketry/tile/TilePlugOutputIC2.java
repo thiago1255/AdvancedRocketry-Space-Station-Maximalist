@@ -10,8 +10,8 @@ import zmaster587.libVulpes.Configuration;
 import zmaster587.libVulpes.tile.energy.TilePlugBase;
 
 @Optional.Interface(iface="ic2.api.energy.tile.IEnergySource", modid="ic2")
-public abstract class TilePlugOutputIC2 extends TilePlugBase implements IEnergySource{
-	protected TilePlugOutputIC2() {
+public class TilePlugOutputIC2 extends TilePlugBase implements IEnergySource{
+	public TilePlugOutputIC2() {
 		super(1);
 	}
 
@@ -75,5 +75,15 @@ public abstract class TilePlugOutputIC2 extends TilePlugBase implements IEnergyS
 	@Override
 	public int getSourceTier() {
 		return 2;
+	}
+
+	@Override
+	public boolean canReceive() {
+		return false;
+	}
+
+	@Override
+	public boolean canExtract() {
+		return true;
 	}
 }

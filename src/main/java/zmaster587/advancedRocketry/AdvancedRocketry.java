@@ -113,7 +113,7 @@ import zmaster587.libVulpes.block.*;
 import zmaster587.libVulpes.block.multiblock.BlockMultiBlockComponentVisible;
 import zmaster587.libVulpes.block.multiblock.BlockMultiBlockComponentVisibleAlphaTexture;
 import zmaster587.libVulpes.block.multiblock.BlockMultiblockMachine;
-import zmaster587.libVulpes.block.multiblock.BlockMultiblockMachineBattery;
+import zmaster587.libVulpes.block.multiblock.BlockMultiMachineBattery;
 import zmaster587.libVulpes.inventory.GuiHandler;
 import zmaster587.libVulpes.items.ItemBlockMeta;
 import zmaster587.libVulpes.items.ItemIngredient;
@@ -734,8 +734,8 @@ public class AdvancedRocketry {
 		LibVulpesBlocks.registerBlock(AdvancedRocketryBlocks.blockBlackHoleGenerator.setRegistryName("blackholegenerator"));
 		LibVulpesBlocks.registerBlock(AdvancedRocketryBlocks.blockSolarArray.setRegistryName("solararray"));
 		if(Loader.isModLoaded("ic2")) {
-			AdvancedRocketryBlocks.blockIC2OutputPlug = new BlockMultiMachineBattery(Material.IRON, TilePlugOutputIC2.class, GuiHandle.guiId.MODULAR.ordinal()).setUnlocalizedName("IC2OutputPlug").setCreativeTab(tabAdvRocketry).setHardness(3f);
-			LibVulpesBlocks.registerBlock(AdvancedRocketryBlocks.blockIC2OutputPlug.setRegistryName("ic2outputplug");
+			AdvancedRocketryBlocks.blockIC2OutputPlug = new BlockMultiMachineBattery(Material.IRON, TilePlugOutputIC2.class, GuiHandler.guiId.MODULAR.ordinal()).setUnlocalizedName("IC2OutputPlug").setCreativeTab(tabAdvRocketry).setHardness(3f);
+			LibVulpesBlocks.registerBlock(AdvancedRocketryBlocks.blockIC2OutputPlug.setRegistryName("ic2outputplug"));
 			GameRegistry.registerTileEntity(TilePlugOutputIC2.class, "ARIC2OutputPlug");
 		}
 		//Aux/huge
@@ -946,8 +946,10 @@ public class AdvancedRocketry {
 		World.MAX_ENTITY_RADIUS = 20;
 		if(!ARConfiguration.getCurrentConfig().allowFE) {
 			TileMultiBlock.getMapping('P').removeIf(b -> b.getBlock() == LibVulpesBlocks.blockForgeInputPlug);
-			TileMultiBlock.getMapping('P').removeIf(b -> b.getBlock() == LibVulpesBlocks.blockForgeOutputPlug);
+			TileMultiBlock.getMapping('p').removeIf(b -> b.getBlock() == LibVulpesBlocks.blockForgeOutputPlug);
 		}
+		if(AdvancedRocketryBlocks.blockIC2OutputPlug != null)
+			TileMultiBlock.getMapping('p').add(new BlockMeta(AdvancedRocketryBlocks.blockIC2OutputPlug, BlockMeta.WILDCARD));
 
 		//Register multiblock items with the projector
 		//Basic processing machines

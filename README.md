@@ -4,11 +4,11 @@
 
 Intended to make some features (some already suggested including):
 
-- [x] Remove sattelites, gas & mining mission: **BY REQUEST THIS AND OTHERS CAN BE RE-ADDED ON ANOTHER BRANCH**
-- [x] Remove microwave generator & terraforming: **BY REQUEST THIS AND OTHERS CAN BE RE-ADDED ON ANOTHER BRANCH**
-- [ ] Remove monopropelent rocket (keep bipropelent and nuclear): **BY REQUEST THIS AND OTHERS CAN BE RE-ADDED ON ANOTHER BRANCH**
-- [ ] Remove singleblock solar panel: **BY REQUEST THIS AND OTHERS CAN BE RE-ADDED ON ANOTHER BRANCH** (but will not be affected by allowFE)
-- [ ] Remove the hability to use warp core on rocket
+- [ ] Feature removals **BY REQUEST THEY CAN BE RE-ADDED ON ANOTHER BRANCH**:
+	- [x] Remove sattelites, gas & mining mission
+	- [x] Remove microwave generator & terraforming
+	- [ ] Remove monopropelent rocket (keep bipropelent and nuclear)
+	- [ ] Remove singleblock solar panel (if re-added will not be affected by allowFE)
 - [ ] Location chip to replace sattelite id chip, with some use like with biome scanner
 - [ ] Space Station central controller (make station id chips, chunkloading (?), etc)
 - [ ] Add multiblocks on space stations to replace sattelites
@@ -22,6 +22,7 @@ Intended to make some features (some already suggested including):
 - [ ] Interferometer
 - [x] Option to make EU the only energy accepted and generated: allowFE (for modpacks with energy type lore)
 - [x] Option to make force field projector require energy to operate
+- [ ] Option to remove the hability to use warp core on rocket
 - [ ] Option to make warp core require energy to operate
 - [ ] Option to require nitrogen AND oxygen to breatable air
 - [ ] Add propulsors required to rotate/move space station
