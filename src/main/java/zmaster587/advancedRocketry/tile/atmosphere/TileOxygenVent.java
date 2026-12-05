@@ -1,13 +1,5 @@
 package zmaster587.advancedRocketry.tile.atmosphere;
 
-import ic2.api.energy.tile.IEnergyEmitter;
-import ic2.api.energy.tile.IEnergySink;
-import net.minecraftforge.fml.common.Loader;
-import net.minecraftforge.fml.common.Optional;
-import net.minecraftforge.common.capabilities.Capability;
-import zmaster587.advancedRocketry.util.EnergyGate;
-import zmaster587.advancedRocketry.util.IC2Hook;
-
 import io.netty.buffer.ByteBuf;
 import net.minecraft.block.Block;
 import net.minecraft.block.state.IBlockState;
@@ -41,7 +33,6 @@ import zmaster587.libVulpes.client.RepeatingSound;
 import zmaster587.libVulpes.inventory.modules.*;
 import zmaster587.libVulpes.network.PacketHandler;
 import zmaster587.libVulpes.network.PacketMachine;
-import zmaster587.libVulpes.tile.TileInventoriedRFConsumerTank;
 import zmaster587.libVulpes.util.FluidUtils;
 import zmaster587.libVulpes.util.HashedBlockPosition;
 import zmaster587.libVulpes.util.IAdjBlockUpdate;
@@ -54,8 +45,7 @@ import java.util.ArrayList;
 import java.util.LinkedList;
 import java.util.List;
 
-@Optional.Interface(iface="ic2.api.energy.tile.IEnergySink", modid="ic2")
-public class TileOxygenVent extends TileInventoriedRFConsumerTank implements IBlobHandler, IModularInventory, INetworkMachine, IAdjBlockUpdate, IToggleableMachine, IButtonInventory, IToggleButton, IEnergySink {
+public class TileOxygenVent extends TileARInventoriedConsumerTank implements IBlobHandler, IModularInventory, INetworkMachine, IAdjBlockUpdate, IToggleableMachine, IButtonInventory, IToggleButton {
 
 	private boolean isSealed;
 	private boolean firstRun;
@@ -166,9 +156,6 @@ public class TileOxygenVent extends TileInventoriedRFConsumerTank implements IBl
 	@Override
 	public void invalidate() {
 		super.invalidate();
-
-		if(Loader.isModLoaded("ic2")) IC2Hook.unload(this);
-
 		AtmosphereHandler atmhandler = AtmosphereHandler.getOxygenHandler(this.world.provider.getDimension());
 		if(atmhandler != null)
 			atmhandler.unregisterBlob(this);
@@ -371,8 +358,6 @@ public class TileOxygenVent extends TileInventoriedRFConsumerTank implements IBl
 		}
 	}
 
-	
-	
 	@Override
 	@Nonnull
 	public int[] getSlotsForFace(@Nullable EnumFacing side) {
@@ -511,58 +496,5 @@ public class TileOxygenVent extends TileInventoriedRFConsumerTank implements IBl
 			allowTrace = ((ModuleToggleSwitch)module).getState();
 			PacketHandler.sendToServer(new PacketMachine(this, PACKET_TRACE_ID));
 		}
-	}
-
-
-	@Override
-	public boolean hasCapability(Capability<?> c, EnumFacing f) {
-		if(EnergyGate.blocks(this, c))
-			return false;
-		return super.hasCapability(c, f);
-	}
-
-	@Override
-	public <T> T getCapability(Capability<T> c, EnumFacing f) {
-		if(EnergyGate.blocks(this, c))
-			return null;
-		return super.getCapability(c, f);
-	}
-
-	@Override
-	public void onLoad() {
-		super.onLoad();
-		if(!Loader.isModLoaded("ic2")) return;
-		IC2Hook.load(this);
-	}
-
-	@Override
-	public void onChunkUnload() {
-		super.onChunkUnload();
-		if(!Loader.isModLoaded("ic2")) return;
-		IC2Hook.unload(this);
-	}
-
-	@Optional.Method(modid="ic2")
-	@Override
-	public boolean acceptsEnergyFrom(IEnergyEmitter e, EnumFacing s) {
-		return true;
-	}
-
-	@Optional.Method(modid="ic2")
-	@Override
-	public double getDemandedEnergy() {
-		return EnergyGate.demand(this);
-	}
-
-	@Optional.Method(modid="ic2")
-	@Override
-	public int getSinkTier() {
-		return 2;
-	}
-
-	@Optional.Method(modid="ic2")
-	@Override
-	public double injectEnergy(EnumFacing f, double a, double v) {
-		return EnergyGate.inject(this, a);
 	}
 }

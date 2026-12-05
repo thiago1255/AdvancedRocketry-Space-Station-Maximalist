@@ -1,13 +1,5 @@
 package zmaster587.advancedRocketry.tile.infrastructure;
 
-import ic2.api.energy.tile.IEnergyEmitter;
-import ic2.api.energy.tile.IEnergySink;
-import net.minecraftforge.fml.common.Loader;
-import net.minecraftforge.fml.common.Optional;
-import net.minecraftforge.common.capabilities.Capability;
-import zmaster587.advancedRocketry.util.EnergyGate;
-import zmaster587.advancedRocketry.util.IC2Hook;
-
 import io.netty.buffer.ByteBuf;
 import net.minecraft.client.Minecraft;
 import net.minecraft.entity.player.EntityPlayer;
@@ -37,7 +29,6 @@ import zmaster587.libVulpes.items.ItemLinker;
 import zmaster587.libVulpes.network.PacketHandler;
 import zmaster587.libVulpes.network.PacketMachine;
 import zmaster587.libVulpes.tile.IMultiblock;
-import zmaster587.libVulpes.tile.TileInventoriedRFConsumerTank;
 import zmaster587.libVulpes.util.FluidUtils;
 import zmaster587.libVulpes.util.HashedBlockPosition;
 import zmaster587.libVulpes.util.INetworkMachine;
@@ -48,8 +39,7 @@ import javax.annotation.Nonnull;
 import java.util.ArrayList;
 import java.util.List;
 
-@Optional.Interface(iface="ic2.api.energy.tile.IEnergySink", modid="ic2")
-public class TileFuelingStation extends TileInventoriedRFConsumerTank implements IModularInventory, IMultiblock, IInfrastructure, ILinkableTile, INetworkMachine, IButtonInventory, IEnergySink {
+public class TileFuelingStation extends TileARInventoriedConsumerTank implements IModularInventory, IMultiblock, IInfrastructure, ILinkableTile, INetworkMachine, IButtonInventory {
 	private EntityRocketBase linkedRocket;
 	private HashedBlockPosition masterBlock;
 	private ModuleRedstoneOutputButton redstoneControl;
@@ -237,7 +227,7 @@ public class TileFuelingStation extends TileInventoriedRFConsumerTank implements
 	public void invalidate() {
 		super.invalidate();
 
-		if(!Loader.isModLoaded("ic2")) IC2Hook.unload(this);
+		if(Loader.isModLoaded("ic2")) IC2Hook.unload(this);
 
 		if(getMasterBlock() instanceof TileRocketAssemblingMachine)
 			((TileRocketAssemblingMachine)getMasterBlock()).removeConnectedInfrastructure(this);
@@ -369,58 +359,5 @@ public class TileFuelingStation extends TileInventoriedRFConsumerTank implements
 	@Override
 	public boolean isEmpty() {
 		return inventory.isEmpty();
-	}
-
-
-	@Override
-	public boolean hasCapability(Capability<?> c, EnumFacing f) {
-		if(EnergyGate.blocks(this, c))
-			return false;
-		return super.hasCapability(c, f);
-	}
-
-	@Override
-	public <T> T getCapability(Capability<T> c, EnumFacing f) {
-		if(EnergyGate.blocks(this, c))
-			return null;
-		return super.getCapability(c, f);
-	}
-
-	@Override
-	public void onLoad() {
-		super.onLoad();
-		if(!Loader.isModLoaded("ic2")) return;
-		IC2Hook.load(this);
-	}
-
-	@Override
-	public void onChunkUnload() {
-		super.onChunkUnload();
-		if(!Loader.isModLoaded("ic2")) return;
-		IC2Hook.unload(this);
-	}
-
-	@Optional.Method(modid="ic2")
-	@Override
-	public boolean acceptsEnergyFrom(IEnergyEmitter e, EnumFacing s) {
-		return true;
-	}
-
-	@Optional.Method(modid="ic2")
-	@Override
-	public double getDemandedEnergy() {
-		return EnergyGate.demand(this);
-	}
-
-	@Optional.Method(modid="ic2")
-	@Override
-	public int getSinkTier() {
-		return 2;
-	}
-
-	@Optional.Method(modid="ic2")
-	@Override
-	public double injectEnergy(EnumFacing f, double a, double v) {
-		return EnergyGate.inject(this, a);
 	}
 }

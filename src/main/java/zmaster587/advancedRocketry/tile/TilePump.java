@@ -1,12 +1,5 @@
 package zmaster587.advancedRocketry.tile;
 
-import ic2.api.energy.tile.IEnergyEmitter;
-import ic2.api.energy.tile.IEnergySink;
-import net.minecraftforge.fml.common.Loader;
-import net.minecraftforge.fml.common.Optional;
-import zmaster587.advancedRocketry.util.EnergyGate;
-import zmaster587.advancedRocketry.util.IC2Hook;
-
 import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
 import net.minecraft.entity.player.EntityPlayer;
@@ -27,12 +20,11 @@ import zmaster587.libVulpes.cap.FluidCapability;
 import zmaster587.libVulpes.inventory.modules.IModularInventory;
 import zmaster587.libVulpes.inventory.modules.ModuleBase;
 import zmaster587.libVulpes.network.PacketHandler;
-import zmaster587.libVulpes.tile.TileEntityRFConsumer;
 
 import java.util.*;
 
 @Optional.Interface(iface="ic2.api.energy.tile.IEnergySink", modid="ic2")
-public class TilePump extends TileEntityRFConsumer implements IFluidHandler, IModularInventory, IEnergySink {
+public class TilePump extends TileAREnergyConsumer implements IFluidHandler, IModularInventory, IEnergySink {
 
 	private FluidTank tank;
 	private List<BlockPos> cache;
@@ -50,8 +42,6 @@ public class TilePump extends TileEntityRFConsumer implements IFluidHandler, IMo
 
 	@Override
 	public boolean hasCapability(Capability<?> capability, EnumFacing facing) {
-		if(EnergyGate.blocks(this, capability))
-			return false;
 		if(capability == CapabilityFluidHandler.FLUID_HANDLER_CAPABILITY)
 			return true;
 		return super.hasCapability(capability, facing);
@@ -59,8 +49,6 @@ public class TilePump extends TileEntityRFConsumer implements IFluidHandler, IMo
 
 	@Override
 	public <T> T getCapability(Capability<T> capability, EnumFacing facing) {
-		if(EnergyGate.blocks(this, capability))
-			return null;
 		if(capability == CapabilityFluidHandler.FLUID_HANDLER_CAPABILITY) {
 			return (T) new FluidCapability(this);
 		}
@@ -225,51 +213,4 @@ public class TilePump extends TileEntityRFConsumer implements IFluidHandler, IMo
 	public boolean canInteractWithContainer(EntityPlayer entity) {
 		return false;
 	}
-
-
-	@Override
-	public void onLoad() {
-		super.onLoad();
-		if(!Loader.isModLoaded("ic2")) return;
-		IC2Hook.load(this);
-	}
-
-	@Override
-	public void invalidate() {
-		super.invalidate();
-		if(!Loader.isModLoaded("ic2")) return;
-		IC2Hook.unload(this);
-	}
-
-	@Override
-	public void onChunkUnload() {
-		super.onChunkUnload();
-		if(!Loader.isModLoaded("ic2")) return;
-		IC2Hook.unload(this);
-	}
-
-	@Optional.Method(modid="ic2")
-	@Override
-	public boolean acceptsEnergyFrom(IEnergyEmitter e, EnumFacing s) {
-		return true;
-	}
-
-	@Optional.Method(modid="ic2")
-	@Override
-	public double getDemandedEnergy() {
-		return EnergyGate.demand(this);
-	}
-
-	@Optional.Method(modid="ic2")
-	@Override
-	public int getSinkTier() {
-		return 2;
-	}
-
-	@Optional.Method(modid="ic2")
-	@Override
-	public double injectEnergy(EnumFacing f, double a, double v) {
-		return EnergyGate.inject(this, a);
-	}
-
 }
