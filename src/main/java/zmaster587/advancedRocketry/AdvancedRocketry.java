@@ -113,6 +113,7 @@ import zmaster587.libVulpes.block.*;
 import zmaster587.libVulpes.block.multiblock.BlockMultiBlockComponentVisible;
 import zmaster587.libVulpes.block.multiblock.BlockMultiBlockComponentVisibleAlphaTexture;
 import zmaster587.libVulpes.block.multiblock.BlockMultiblockMachine;
+import zmaster587.libVulpes.block.multiblock.BlockMultiblockMachineBattery;
 import zmaster587.libVulpes.inventory.GuiHandler;
 import zmaster587.libVulpes.items.ItemBlockMeta;
 import zmaster587.libVulpes.items.ItemIngredient;
@@ -173,22 +174,22 @@ public class AdvancedRocketry {
 	@SubscribeEvent
 	public void register(RegistryEvent.Register<Biome> evt)
 	{
-	    System.out.println("REGISTERING BIOMES");
-	    //Biome properties
-        AdvancedRocketryBiomes.moonBiome = new BiomeGenMoon(new Biome.BiomeProperties("Regolith Highlands").setRainDisabled().setBaseHeight(1f).setHeightVariation(0.2f).setRainfall(0).setTemperature(0.3f));
-        AdvancedRocketryBiomes.alienForest = new BiomeGenAlienForest(new Biome.BiomeProperties("Alien Forest").setWaterColor(0x8888FF));
-        AdvancedRocketryBiomes.hotDryBiome = new BiomeGenHotDryRock(new Biome.BiomeProperties("Ferric Regolith Wasteland").setRainDisabled().setBaseHeight(1f).setHeightVariation(0.01f).setRainfall(0).setTemperature(0.9f));
-        AdvancedRocketryBiomes.spaceBiome = new BiomeGenSpace(new Biome.BiomeProperties("Space").setRainDisabled().setBaseHeight(-2f).setHeightVariation(0f).setTemperature(1f));
-        AdvancedRocketryBiomes.stormLandsBiome = new BiomeGenStormland(new Biome.BiomeProperties("Stormland").setBaseHeight(1f).setHeightVariation(0.1f).setRainfall(0.9f).setTemperature(0.9f));
-        AdvancedRocketryBiomes.crystalChasms = new BiomeGenCrystal(new Biome.BiomeProperties("Crystal Chasms").setHeightVariation(0.1f).setBaseHeight(1f).setRainfall(0.2f).setTemperature(0.1f));
-        AdvancedRocketryBiomes.swampDeepBiome = new BiomeGenDeepSwamp(new Biome.BiomeProperties("Deep Swamp").setBaseHeight(-0.1f).setHeightVariation(0.2f).setRainfall(0.9f).setTemperature(0.9f).setWaterColor(14745518));
-        AdvancedRocketryBiomes.marsh = new BiomeGenMarsh(new Biome.BiomeProperties("Marsh").setBaseHeight(-0.4f).setHeightVariation(0f));
-        AdvancedRocketryBiomes.oceanSpires = new BiomeGenOceanSpires(new Biome.BiomeProperties("Ocean Spires").setBaseHeight(-0.5f).setHeightVariation(0f));
-        AdvancedRocketryBiomes.moonBiomeDark = new BiomeGenMoonDark(new Biome.BiomeProperties("Regolith Lowlands").setRainDisabled().setBaseHeight(0.5f).setHeightVariation(0.01f).setRainfall(0).setTemperature(0.3f));
-        AdvancedRocketryBiomes.volcanic = new BiomeGenVolcanic(new Biome.BiomeProperties("Volcanic").setRainDisabled().setBaseHeight(0f).setHeightVariation(0.9f).setRainfall(0).setTemperature(1.0f));
-        AdvancedRocketryBiomes.volcanicBarren = new BiomeGenBarrenVolcanic(new Biome.BiomeProperties("Volcanic Lowlands").setRainDisabled().setBaseHeight(0f).setHeightVariation(0.9f).setRainfall(0).setTemperature(1.0f));
+		System.out.println("REGISTERING BIOMES");
+		//Biome properties
+		AdvancedRocketryBiomes.moonBiome = new BiomeGenMoon(new Biome.BiomeProperties("Regolith Highlands").setRainDisabled().setBaseHeight(1f).setHeightVariation(0.2f).setRainfall(0).setTemperature(0.3f));
+		AdvancedRocketryBiomes.alienForest = new BiomeGenAlienForest(new Biome.BiomeProperties("Alien Forest").setWaterColor(0x8888FF));
+		AdvancedRocketryBiomes.hotDryBiome = new BiomeGenHotDryRock(new Biome.BiomeProperties("Ferric Regolith Wasteland").setRainDisabled().setBaseHeight(1f).setHeightVariation(0.01f).setRainfall(0).setTemperature(0.9f));
+		AdvancedRocketryBiomes.spaceBiome = new BiomeGenSpace(new Biome.BiomeProperties("Space").setRainDisabled().setBaseHeight(-2f).setHeightVariation(0f).setTemperature(1f));
+		AdvancedRocketryBiomes.stormLandsBiome = new BiomeGenStormland(new Biome.BiomeProperties("Stormland").setBaseHeight(1f).setHeightVariation(0.1f).setRainfall(0.9f).setTemperature(0.9f));
+		AdvancedRocketryBiomes.crystalChasms = new BiomeGenCrystal(new Biome.BiomeProperties("Crystal Chasms").setHeightVariation(0.1f).setBaseHeight(1f).setRainfall(0.2f).setTemperature(0.1f));
+		AdvancedRocketryBiomes.swampDeepBiome = new BiomeGenDeepSwamp(new Biome.BiomeProperties("Deep Swamp").setBaseHeight(-0.1f).setHeightVariation(0.2f).setRainfall(0.9f).setTemperature(0.9f).setWaterColor(14745518));
+		AdvancedRocketryBiomes.marsh = new BiomeGenMarsh(new Biome.BiomeProperties("Marsh").setBaseHeight(-0.4f).setHeightVariation(0f));
+		AdvancedRocketryBiomes.oceanSpires = new BiomeGenOceanSpires(new Biome.BiomeProperties("Ocean Spires").setBaseHeight(-0.5f).setHeightVariation(0f));
+		AdvancedRocketryBiomes.moonBiomeDark = new BiomeGenMoonDark(new Biome.BiomeProperties("Regolith Lowlands").setRainDisabled().setBaseHeight(0.5f).setHeightVariation(0.01f).setRainfall(0).setTemperature(0.3f));
+		AdvancedRocketryBiomes.volcanic = new BiomeGenVolcanic(new Biome.BiomeProperties("Volcanic").setRainDisabled().setBaseHeight(0f).setHeightVariation(0.9f).setRainfall(0).setTemperature(1.0f));
+		AdvancedRocketryBiomes.volcanicBarren = new BiomeGenBarrenVolcanic(new Biome.BiomeProperties("Volcanic Lowlands").setRainDisabled().setBaseHeight(0f).setHeightVariation(0.9f).setRainfall(0).setTemperature(1.0f));
 
-        //Biome registry names outside of constructor
+		//Biome registry names outside of constructor
 		AdvancedRocketryBiomes.moonBiome.setRegistryName(Constants.modId, "moon");
 		AdvancedRocketryBiomes.alienForest.setRegistryName(Constants.modId, "alien_forest");
 		AdvancedRocketryBiomes.hotDryBiome.setRegistryName(Constants.modId, "hotdryrock");
@@ -204,67 +205,67 @@ public class AdvancedRocketry {
 
 		//Actual registry
 		AdvancedRocketryBiomes.instance.registerBiome(AdvancedRocketryBiomes.moonBiome, evt.getRegistry());
-        AdvancedRocketryBiomes.instance.registerBiome(AdvancedRocketryBiomes.alienForest, evt.getRegistry());
-        AdvancedRocketryBiomes.instance.registerBiome(AdvancedRocketryBiomes.hotDryBiome, evt.getRegistry());
-        AdvancedRocketryBiomes.instance.registerBiome(AdvancedRocketryBiomes.spaceBiome, evt.getRegistry());
-        AdvancedRocketryBiomes.instance.registerBiome(AdvancedRocketryBiomes.stormLandsBiome, evt.getRegistry());
-        AdvancedRocketryBiomes.instance.registerBiome(AdvancedRocketryBiomes.crystalChasms, evt.getRegistry());
-        AdvancedRocketryBiomes.instance.registerBiome(AdvancedRocketryBiomes.swampDeepBiome, evt.getRegistry());
-        AdvancedRocketryBiomes.instance.registerBiome(AdvancedRocketryBiomes.marsh, evt.getRegistry());
-        AdvancedRocketryBiomes.instance.registerBiome(AdvancedRocketryBiomes.oceanSpires, evt.getRegistry());
-        AdvancedRocketryBiomes.instance.registerBiome(AdvancedRocketryBiomes.moonBiomeDark, evt.getRegistry());
-        AdvancedRocketryBiomes.instance.registerBiome(AdvancedRocketryBiomes.volcanic, evt.getRegistry());
-        AdvancedRocketryBiomes.instance.registerBiome(AdvancedRocketryBiomes.volcanicBarren, evt.getRegistry());
-        
-        BiomeDictionary.addTypes(AdvancedRocketryBiomes.moonBiome, 
-        		BiomeDictionary.Type.WASTELAND,
-        		BiomeDictionary.Type.DRY,
-        		BiomeDictionary.Type.COLD
-        		);
-        BiomeDictionary.addTypes(AdvancedRocketryBiomes.moonBiomeDark, 
-        		BiomeDictionary.Type.WASTELAND,
-        		BiomeDictionary.Type.DRY,
-        		BiomeDictionary.Type.COLD
-        		);
-        BiomeDictionary.addTypes(AdvancedRocketryBiomes.alienForest, 
-        		BiomeDictionary.Type.MAGICAL,
-        		BiomeDictionary.Type.FOREST
-        		);
-        BiomeDictionary.addTypes(AdvancedRocketryBiomes.hotDryBiome, 
-        		BiomeDictionary.Type.WASTELAND,
-        		BiomeDictionary.Type.DRY,
-        		BiomeDictionary.Type.HOT
-        		);
-        BiomeDictionary.addTypes(AdvancedRocketryBiomes.volcanic, 
-        		BiomeDictionary.Type.WASTELAND,
-        		BiomeDictionary.Type.DRY,
-        		BiomeDictionary.Type.HOT,
-        		BiomeDictionary.Type.MOUNTAIN
-        		);
-        BiomeDictionary.addTypes(AdvancedRocketryBiomes.volcanicBarren, 
-        		BiomeDictionary.Type.WASTELAND,
-        		BiomeDictionary.Type.DRY,
-        		BiomeDictionary.Type.HOT,
-        		BiomeDictionary.Type.MOUNTAIN
-        		);
-        BiomeDictionary.addTypes(AdvancedRocketryBiomes.spaceBiome, BiomeDictionary.Type.VOID);
-        BiomeDictionary.addTypes(AdvancedRocketryBiomes.stormLandsBiome, 
-        		BiomeDictionary.Type.WASTELAND,
-        		BiomeDictionary.Type.WET,
-        		BiomeDictionary.Type.HOT
-        		);
-        
-        BiomeDictionary.addTypes(AdvancedRocketryBiomes.swampDeepBiome,
-        		BiomeDictionary.Type.WET,
-        		BiomeDictionary.Type.HOT
-        		);
-        BiomeDictionary.addTypes(AdvancedRocketryBiomes.marsh,
-        		BiomeDictionary.Type.WET,
-        		BiomeDictionary.Type.HOT
-        		);
-        BiomeDictionary.addTypes(AdvancedRocketryBiomes.oceanSpires,
-        		BiomeDictionary.Type.OCEAN
-        		);
+		AdvancedRocketryBiomes.instance.registerBiome(AdvancedRocketryBiomes.alienForest, evt.getRegistry());
+		AdvancedRocketryBiomes.instance.registerBiome(AdvancedRocketryBiomes.hotDryBiome, evt.getRegistry());
+		AdvancedRocketryBiomes.instance.registerBiome(AdvancedRocketryBiomes.spaceBiome, evt.getRegistry());
+		AdvancedRocketryBiomes.instance.registerBiome(AdvancedRocketryBiomes.stormLandsBiome, evt.getRegistry());
+		AdvancedRocketryBiomes.instance.registerBiome(AdvancedRocketryBiomes.crystalChasms, evt.getRegistry());
+		AdvancedRocketryBiomes.instance.registerBiome(AdvancedRocketryBiomes.swampDeepBiome, evt.getRegistry());
+		AdvancedRocketryBiomes.instance.registerBiome(AdvancedRocketryBiomes.marsh, evt.getRegistry());
+		AdvancedRocketryBiomes.instance.registerBiome(AdvancedRocketryBiomes.oceanSpires, evt.getRegistry());
+		AdvancedRocketryBiomes.instance.registerBiome(AdvancedRocketryBiomes.moonBiomeDark, evt.getRegistry());
+		AdvancedRocketryBiomes.instance.registerBiome(AdvancedRocketryBiomes.volcanic, evt.getRegistry());
+		AdvancedRocketryBiomes.instance.registerBiome(AdvancedRocketryBiomes.volcanicBarren, evt.getRegistry());
+
+		BiomeDictionary.addTypes(AdvancedRocketryBiomes.moonBiome, 
+				BiomeDictionary.Type.WASTELAND,
+				BiomeDictionary.Type.DRY,
+				BiomeDictionary.Type.COLD
+				);
+		BiomeDictionary.addTypes(AdvancedRocketryBiomes.moonBiomeDark, 
+				BiomeDictionary.Type.WASTELAND,
+				BiomeDictionary.Type.DRY,
+				BiomeDictionary.Type.COLD
+				);
+		BiomeDictionary.addTypes(AdvancedRocketryBiomes.alienForest, 
+				BiomeDictionary.Type.MAGICAL,
+				BiomeDictionary.Type.FOREST
+				);
+		BiomeDictionary.addTypes(AdvancedRocketryBiomes.hotDryBiome, 
+				BiomeDictionary.Type.WASTELAND,
+				BiomeDictionary.Type.DRY,
+				BiomeDictionary.Type.HOT
+				);
+		BiomeDictionary.addTypes(AdvancedRocketryBiomes.volcanic, 
+				BiomeDictionary.Type.WASTELAND,
+				BiomeDictionary.Type.DRY,
+				BiomeDictionary.Type.HOT,
+				BiomeDictionary.Type.MOUNTAIN
+				);
+		BiomeDictionary.addTypes(AdvancedRocketryBiomes.volcanicBarren, 
+				BiomeDictionary.Type.WASTELAND,
+				BiomeDictionary.Type.DRY,
+				BiomeDictionary.Type.HOT,
+				BiomeDictionary.Type.MOUNTAIN
+				);
+		BiomeDictionary.addTypes(AdvancedRocketryBiomes.spaceBiome, BiomeDictionary.Type.VOID);
+		BiomeDictionary.addTypes(AdvancedRocketryBiomes.stormLandsBiome, 
+				BiomeDictionary.Type.WASTELAND,
+				BiomeDictionary.Type.WET,
+				BiomeDictionary.Type.HOT
+				);
+		
+		BiomeDictionary.addTypes(AdvancedRocketryBiomes.swampDeepBiome,
+				BiomeDictionary.Type.WET,
+				BiomeDictionary.Type.HOT
+				);
+		BiomeDictionary.addTypes(AdvancedRocketryBiomes.marsh,
+				BiomeDictionary.Type.WET,
+				BiomeDictionary.Type.HOT
+				);
+		BiomeDictionary.addTypes(AdvancedRocketryBiomes.oceanSpires,
+				BiomeDictionary.Type.OCEAN
+				);
 		BiomeDictionary.addTypes(AdvancedRocketryBiomes.crystalChasms,
 				BiomeDictionary.Type.SNOWY,
 				BiomeDictionary.Type.WASTELAND
@@ -281,18 +282,15 @@ public class AdvancedRocketry {
 		AdvancedRocketryAPI.atomsphereSealHandler = SealableBlockHandler.INSTANCE;
 		((SealableBlockHandler)AdvancedRocketryAPI.atomsphereSealHandler).loadDefaultData();
 
-
 		//Configuration  ---------------------------------------------------------------------------------------------
-
 		config = new Configuration(new File(event.getModConfigurationDirectory(), "/" + zmaster587.advancedRocketry.api.ARConfiguration.configFolder + "/advancedRocketry.cfg"));
 		zmaster587.advancedRocketry.api.ARConfiguration.getCurrentConfig().config = config;
 		config.load();
 		ARConfiguration.loadPreInit();
 		resetFromXml = config.getBoolean("resetPlanetsFromXML", Configuration.CATEGORY_GENERAL, false, "setting this to true will force AR to read from the XML file in the config/advRocketry instead of the local data, intended for use pack developers to ensure updates are pushed through");
-		
+
 		//Load client and UI positioning stuff
 		proxy.loadUILayout(config);
-
 		config.save();
 
 		//Register cap events
@@ -327,7 +325,7 @@ public class AdvancedRocketry {
 		EntityRegistry.registerModEntity(new ResourceLocation(Constants.modId, "ARStarUIButton"), EntityUIStar.class, "ARStarUIButton", 7, this, 64, 20, false);
 		EntityRegistry.registerModEntity(new ResourceLocation(Constants.modId, "ARSpaceElevatorCapsule"),EntityElevatorCapsule.class, "ARSpaceElevatorCapsule", 8, this, 64, 20, true);
 		EntityRegistry.registerModEntity(new ResourceLocation(Constants.modId, "ARHoverCraft") , EntityHoverCraft.class, "hovercraft", 9, this, 64, 3, true);
-		
+
 		//TileEntity Registration ---------------------------------------------------------------------------------------------
 		GameRegistry.registerTileEntity(TileRocketAssemblingMachine.class, "ARrocketBuilder");
 		GameRegistry.registerTileEntity(TileWarpCore.class, "ARwarpCore");
@@ -390,7 +388,6 @@ public class AdvancedRocketry {
 		if(zmaster587.advancedRocketry.api.ARConfiguration.getCurrentConfig().enableGravityController)
 			GameRegistry.registerTileEntity(TileAreaGravityController.class, "ARGravityMachine");
 
-
 		//Register machine recipes
 		LibVulpes.registerRecipeHandler(TileCuttingMachine.class, event.getModConfigurationDirectory().getAbsolutePath() + "/" + zmaster587.advancedRocketry.api.ARConfiguration.configFolder + "/CuttingMachine.xml");
 		LibVulpes.registerRecipeHandler(TilePrecisionAssembler.class, event.getModConfigurationDirectory().getAbsolutePath() + "/" + zmaster587.advancedRocketry.api.ARConfiguration.configFolder + "/PrecisionAssembler.xml");
@@ -404,34 +401,27 @@ public class AdvancedRocketry {
 		LibVulpes.registerRecipeHandler(TileCentrifuge.class, event.getModConfigurationDirectory().getAbsolutePath() + "/" + zmaster587.advancedRocketry.api.ARConfiguration.configFolder + "/Centrifuge.xml");
 		LibVulpes.registerRecipeHandler(TilePrecisionLaserEtcher.class, event.getModConfigurationDirectory().getAbsolutePath() + "/" + zmaster587.advancedRocketry.api.ARConfiguration.configFolder + "/PrecisionLaserEtcher.xml");
 
-
-		
-		//AUDIO
-
 		//MOD-SPECIFIC ENTRIES --------------------------------------------------------------------------------------------------------------------------
-
 
 		//Register Space Objects
 		SpaceObjectManager.getSpaceManager().registerSpaceObjectType("genericObject", SpaceStationObject.class);
 
-
-
 		//Register item/block crap
 		proxy.preinit();
 		
-        //Register machines
-        machineRecipes.registerMachine(TileElectrolyser.class);
-        machineRecipes.registerMachine(TileCuttingMachine.class);
-        machineRecipes.registerMachine(TileLathe.class);
-        machineRecipes.registerMachine(TilePrecisionAssembler.class);
-        machineRecipes.registerMachine(TileElectricArcFurnace.class);
-        machineRecipes.registerMachine(TileChemicalReactor.class);
-        machineRecipes.registerMachine(TileRollingMachine.class);
-        machineRecipes.registerMachine(TileCrystallizer.class);
-        machineRecipes.registerMachine(TileCentrifuge.class);
+		//Register machines
+		machineRecipes.registerMachine(TileElectrolyser.class);
+		machineRecipes.registerMachine(TileCuttingMachine.class);
+		machineRecipes.registerMachine(TileLathe.class);
+		machineRecipes.registerMachine(TilePrecisionAssembler.class);
+		machineRecipes.registerMachine(TileElectricArcFurnace.class);
+		machineRecipes.registerMachine(TileChemicalReactor.class);
+		machineRecipes.registerMachine(TileRollingMachine.class);
+		machineRecipes.registerMachine(TileCrystallizer.class);
+		machineRecipes.registerMachine(TileCentrifuge.class);
 		machineRecipes.registerMachine(TilePrecisionLaserEtcher.class);
 	}
-	
+
 	@SubscribeEvent(priority=EventPriority.HIGH)
 	public void registerEnchants(RegistryEvent.Register<Enchantment> evt)
 	{
@@ -542,9 +532,9 @@ public class AdvancedRocketry {
 		OreDictionary.registerOre("blockWarpCoreCore", new ItemStack(Blocks.GOLD_BLOCK));
 		OreDictionary.registerOre("blockWarpCoreRim", MaterialRegistry.getMaterialFromName("Titanium").getProduct(AllowedProducts.getProductByName("BLOCK")));
 	}
-	
+
 	@SubscribeEvent(priority=EventPriority.HIGH)
-    public void registerBlocks(RegistryEvent.Register<Block> evt)
+	public void registerBlocks(RegistryEvent.Register<Block> evt)
 	{
 		//Blocks -------------------------------------------------------------------------------------
 		//Machines
@@ -657,8 +647,6 @@ public class AdvancedRocketry {
 		AdvancedRocketryBlocks.blockLightwoodSapling = new BlockLightwoodSapling().setUnlocalizedName("lightwoodsapling").setCreativeTab(tabAdvRocketry).setHardness(3f);
 		AdvancedRocketryBlocks.blockLightwoodPlanks = new BlockLightwoodPlanks().setUnlocalizedName("lightwoodplanks").setCreativeTab(tabAdvRocketry).setHardness(3f);
 
-
-
 		//Fluid definitions
 		final ResourceLocation notFlowing = new ResourceLocation("advancedrocketry:blocks/fluid/oxygen_still");
 		final ResourceLocation flowing = new ResourceLocation("advancedrocketry:blocks/fluid/oxygen_flow");
@@ -707,8 +695,6 @@ public class AdvancedRocketry {
 		//LibVulpesBlocks.registerBlock(AdvancedRocketryBlocks.blockEnergyPipe.setRegistryName("energyPipe"));
 		//LibVulpesBlocks.registerBlock(AdvancedRocketryBlocks.blockFluidPipe.setRegistryName("liquidPipe"));
 
-
-
 		//Machines
 		//Machine parts
 		LibVulpesBlocks.registerBlock(AdvancedRocketryBlocks.blockConcrete.setRegistryName("concrete"));
@@ -747,6 +733,11 @@ public class AdvancedRocketry {
 		//Energy
 		LibVulpesBlocks.registerBlock(AdvancedRocketryBlocks.blockBlackHoleGenerator.setRegistryName("blackholegenerator"));
 		LibVulpesBlocks.registerBlock(AdvancedRocketryBlocks.blockSolarArray.setRegistryName("solararray"));
+		if(Loader.isModLoaded("ic2")) {
+			AdvancedRocketryBlocks.blockIC2OutputPlug = new BlockMultiMachineBattery(Material.IRON, TilePlugOutputIC2.class, GuiHandle.guiId.MODULAR.ordinal()).setUnlocalizedName("IC2OutputPlug").setCreativeTab(tabAdvRocketry).setHardness(3f);
+			LibVulpesBlocks.registerBlock(AdvancedRocketryBlocks.blockIC2OutputPlug.setRegistryName("ic2outputplug");
+			GameRegistry.registerTileEntity(TilePlugOutputIC2.class, "ARIC2OutputPlug");
+		}
 		//Aux/huge
 		LibVulpesBlocks.registerBlock(AdvancedRocketryBlocks.blockWarpCore.setRegistryName("warpCore"));
 		LibVulpesBlocks.registerBlock(AdvancedRocketryBlocks.blockBeacon.setRegistryName("beacon"));
@@ -848,14 +839,13 @@ public class AdvancedRocketry {
 		proxy.preInitBlocks();
 	}
 	
-    @SubscribeEvent
-    public void registerRecipes(RegistryEvent<IRecipe> evt)
-    {
-        GameRegistry.addSmelting(MaterialRegistry.getMaterialFromName("Dilithium").getProduct(AllowedProducts.getProductByName("ORE")), MaterialRegistry.getMaterialFromName("Dilithium").getProduct(AllowedProducts.getProductByName("DUST")), 0);
-
-        //Register the machine recipes
-        machineRecipes.registerAllMachineRecipes();
-    }
+	@SubscribeEvent
+	public void registerRecipes(RegistryEvent<IRecipe> evt)
+	{
+		GameRegistry.addSmelting(MaterialRegistry.getMaterialFromName("Dilithium").getProduct(AllowedProducts.getProductByName("ORE")), MaterialRegistry.getMaterialFromName("Dilithium").getProduct(AllowedProducts.getProductByName("DUST")), 0);
+		//Register the machine recipes
+		machineRecipes.registerAllMachineRecipes();
+	}
 
 	@EventHandler
 	public void load(FMLInitializationEvent event)
@@ -867,7 +857,6 @@ public class AdvancedRocketry {
 
 		//Register Alloys
 		MaterialRegistry.registerMixedMaterial(new MixedMaterial(TileElectricArcFurnace.class, "oreRutile", new ItemStack[] {MaterialRegistry.getMaterialFromName("Titanium").getProduct(AllowedProducts.getProductByName("INGOT"))}));
-
 
 		NetworkRegistry.INSTANCE.registerGuiHandler(this, new GuiHandler());
 
@@ -909,7 +898,6 @@ public class AdvancedRocketry {
 			AdvancedRocketryBiomes.instance.blackListVanillaBiomes();
 		}
 
-
 		//Read and Register High Pressure biomes from config
 		for(String string : biomeHighPressure) {
 			try {
@@ -938,9 +926,7 @@ public class AdvancedRocketry {
 			}
 		}
 
-
 		//Data mapping 'D'
-
 		List<BlockMeta> list = new LinkedList<>();
 		list.add(new BlockMeta(AdvancedRocketryBlocks.blockLoader, 0));
 		list.add(new BlockMeta(AdvancedRocketryBlocks.blockLoader, 8));
@@ -958,7 +944,10 @@ public class AdvancedRocketry {
 		CapabilitySpaceArmor.register();
 		//Need to raise the Max Entity Radius to allow player interaction with rockets
 		World.MAX_ENTITY_RADIUS = 20;
-		if(!ARConfiguration.getCurrentConfig().allowFE) TileMultiBlock.getMapping('P').removeIf(b -> b.getBlock() == LibVulpesBlocks.blockForgeInputPlug);
+		if(!ARConfiguration.getCurrentConfig().allowFE) {
+			TileMultiBlock.getMapping('P').removeIf(b -> b.getBlock() == LibVulpesBlocks.blockForgeInputPlug);
+			TileMultiBlock.getMapping('P').removeIf(b -> b.getBlock() == LibVulpesBlocks.blockForgeOutputPlug);
+		}
 
 		//Register multiblock items with the projector
 		//Basic processing machines
@@ -1060,10 +1049,6 @@ public class AdvancedRocketry {
 		//Regenerate Chemical Reactor armor recipes
 		TileChemicalReactor.reloadRecipesSpecial();
 
-		
-		//Open ore files
-
-		
 		//Load Asteroids from XML
 		File file = new File("./config/" + zmaster587.advancedRocketry.api.ARConfiguration.configFolder + "/asteroidConfig.xml");
 		logger.info("Checking for asteroid config at " + file.getAbsolutePath());
@@ -1111,13 +1096,11 @@ public class AdvancedRocketry {
 		}
 		// End load asteroids from XML
 
-		
 		file = new File("./config/" + zmaster587.advancedRocketry.api.ARConfiguration.configFolder + "/oreConfig.xml");
 		logger.info("Checking for ore config at " + file.getAbsolutePath());
 		if(!file.exists()) {
 			logger.info(file.getAbsolutePath() + " not found, generating");
 			try {
-
 				file.createNewFile();
 				BufferedWriter stream;
 				stream = new BufferedWriter(new FileWriter(file));
@@ -1156,7 +1139,6 @@ public class AdvancedRocketry {
 
 		DimensionManager.getInstance().createAndLoadDimensions(resetFromXml);
 	}
-
 
 	@EventHandler
 	public void serverStopped(FMLServerStoppedEvent event) {
