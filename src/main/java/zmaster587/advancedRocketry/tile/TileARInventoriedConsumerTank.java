@@ -6,11 +6,11 @@ import net.minecraft.util.EnumFacing;
 import net.minecraftforge.common.capabilities.Capability;
 import net.minecraftforge.fml.common.Optional;
 import zmaster587.advancedRocketry.util.EnergyGate;
-import zmaster587.libVulpes.tile.TileInventoriedConsumerTank;
+import zmaster587.libVulpes.tile.TileInventoriedRFConsumerTank;
 
 @Optional.Interface(iface="ic2.api.energy.tile.IEnergySink", modid="ic2")
-public class TileARInventoriedConsumerTank extends TTileInventoriedConsumerTank implements IEnergySink {
-	protected TileAREnergyConsumer(int energy, int invSize, int tankSize) {
+public abstract class TileARInventoriedConsumerTank extends TTileInventoriedRFConsumerTank implements IEnergySink {
+	protected TileARInventoriedConsumerTank(int energy, int invSize, int tankSize) {
 		super(energy, invSize, tankSize);
 	}
 

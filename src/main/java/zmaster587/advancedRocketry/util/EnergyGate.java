@@ -20,12 +20,12 @@ public class EnergyGate {
 		int accepted = e.acceptEnergy((int)(amt * Configuration.EUMult), false);
 		return amt - accepted / Configuration.EUMult;
 	}
-	public static void load() {
+	public static void load(TileEntity te) {
 		if(Loader.isModLoaded("ic2"))
-			IC2Hook.load(this);
+			IC2Hook.load(te);
 	}
-	public void unload() {
-		if(!Loader.isModLoaded("ic2"))
-			IC2Hook.unload(this);
+	public static void unload(TileEntity te) {
+		if(Loader.isModLoaded("ic2"))
+			IC2Hook.unload(te);
 	}
 }

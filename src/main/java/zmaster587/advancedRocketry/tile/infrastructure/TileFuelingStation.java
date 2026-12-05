@@ -34,6 +34,7 @@ import zmaster587.libVulpes.util.HashedBlockPosition;
 import zmaster587.libVulpes.util.INetworkMachine;
 import zmaster587.libVulpes.util.IconResource;
 import zmaster587.libVulpes.util.ZUtils.RedstoneState;
+import zmaster587.advancedRocketry.tile.TileARInventoriedConsumerTank;
 
 import javax.annotation.Nonnull;
 import java.util.ArrayList;
@@ -226,8 +227,6 @@ public class TileFuelingStation extends TileARInventoriedConsumerTank implements
 	@Override
 	public void invalidate() {
 		super.invalidate();
-
-		if(Loader.isModLoaded("ic2")) IC2Hook.unload(this);
 
 		if(getMasterBlock() instanceof TileRocketAssemblingMachine)
 			((TileRocketAssemblingMachine)getMasterBlock()).removeConnectedInfrastructure(this);

@@ -23,8 +23,7 @@ import zmaster587.libVulpes.network.PacketHandler;
 
 import java.util.*;
 
-@Optional.Interface(iface="ic2.api.energy.tile.IEnergySink", modid="ic2")
-public class TilePump extends TileAREnergyConsumer implements IFluidHandler, IModularInventory, IEnergySink {
+public class TilePump extends TileAREnergyConsumer implements IFluidHandler, IModularInventory {
 
 	private FluidTank tank;
 	private List<BlockPos> cache;

@@ -38,6 +38,7 @@ import zmaster587.libVulpes.util.HashedBlockPosition;
 import zmaster587.libVulpes.util.IAdjBlockUpdate;
 import zmaster587.libVulpes.util.INetworkMachine;
 import zmaster587.libVulpes.util.ZUtils.RedstoneState;
+import zmaster587.advancedRocketry.tile.TileARInventoriedConsumerTank;
 
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;

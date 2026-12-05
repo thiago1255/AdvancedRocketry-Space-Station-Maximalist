@@ -18,6 +18,7 @@ import zmaster587.libVulpes.gui.CommonResources;
 import zmaster587.libVulpes.inventory.modules.*;
 import zmaster587.libVulpes.util.FluidUtils;
 import zmaster587.libVulpes.util.IconResource;
+import zmaster587.advancedRocketry.tile.TileARInventoriedConsumerTank;
 
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
